@@ -1,0 +1,153 @@
+================================================================================
+PATUAKHALI SCIENCE AND TECHNOLOGY UNIVERSITY
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+DEPARTMENT OF COMPUTER AND COMMUNICATION ENGINEERING
+Dumki, Patuakhali-8602, Bangladesh
+================================================================================
+Final Examination of B.Sc. Engineering in CSE
+Level: 2, Semester: II | Session: 2018-2019 | Exam: July-December 2020
+Course Code: CCE-223 | Course Title: Database System
+Credit: 03 | Time: 03 Hours | Full Marks: 70
+Instructions: Answer any 05 out of 06 Questions. (Split answers are highly discouraged)
+================================================================================
+
+QUESTION 1
+--------------------------------------------------------------------------------
+[A] Write the five responsibilities of a database-management system. For each
+    responsibility, explain the problems that would arise if the responsibility
+    were not discharged.
+                                                                            [4]
+
+[B] Assume that three students are trying to register for a database course in
+    which there is only one open seat. What component of a database system
+    prevents of the three students from being given that last seat? Explain.
+                                                                            [4]
+
+[C] Discuss the main characteristics of the database approach and how it differs
+    from traditional file systems.
+                                                                            [3]
+
+[D] List at least two reasons why database systems support data manipulation
+    using a declarative query language, instead of just providing a library
+    of procedural language functions to carry out data manipulation.
+                                                                            [3]
+
+
+QUESTION 2
+--------------------------------------------------------------------------------
+[A] Consider the following relational database:
+    employee(e-name, street, city)
+    works(e-name, c-name, salary)
+    company(c-name, city)
+    manages(e-name, m-name)
+
+    For each of the following queries, give an expression in the relational algebra:
+    i)   Find the names, street address, and cities of all employees who work
+         for Rupali Bank and earn more than 50,000 taka per month. Assume each
+         person works for at most one company.
+    ii)  Find the names of all employees in this database who live in the same
+         city as the company for which they work.
+    iii) Find the names of all employees who live in the same city and on the
+         same street as do their managers.
+    iv)  Find the names of all employees in this database who do not work for
+         the First Bank Corporation. Assume that all people work for exactly
+         one company.
+                                                                            [4]
+
+[B] The lost update anomaly is said to occur if a transaction Tj reads a data
+    item, then another transaction Tk writes the data item (possibly based on a
+    previous read), after which Tj writes the data item. The update performed
+    by Tk has been lost, since the update done by Tj ignored the value written
+    by Tk.
+
+    a. Give an example of a schedule showing the lost update anomaly.
+    b. Give an example schedule to show that the lost update anomaly is possible
+       with the read committed isolation level.
+    c. Explain why the lost update anomaly is not possible with the repeatable
+       read isolation level.
+                                                                            [4]
+
+[C] Consider a database for an airline where the database system uses snapshot
+    isolation. Describe a particular scenario in which a nonserializable
+    execution occurs, but the airline may be willing to accept it in order
+    to gain better overall performance.
+                                                                            [3]
+
+[D] Differentiate between primary key, candidate key and foreign key with example.
+                                                                            [3]
+
+
+QUESTION 3
+--------------------------------------------------------------------------------
+[A] Distinguish among SQL, Oracle, and SQL Server. What is the difference between
+    CHAR and VARCHAR?
+                                                                            [4]
+
+[B] Explain different types of SQL constraints and integrity constraints.
+                                                                            [3]
+
+[C] Consider the university database schema:
+    classroom(building, room_number, capacity)
+    department(dept_name, building, budget)
+    course(course_id, title, dept_name, credits)
+    instructor(ID, name, dept_name, salary)
+    section(course_id, sec_id, semester, year, building, room_number, time_slot_id)
+    teaches(ID, course_id, sec_id, semester, year)
+    student(ID, name, dept_name, tot_cred)
+    takes(ID, course_id, sec_id, semester, year, grade)
+    advisor(s_ID, i_ID)
+
+    Write each of the following queries in SQL:
+    a. Find the titles of courses in the Comp. Sci. department that have 3 credits.
+    b. Find the IDs of all students who were taught by an instructor named
+       Einstein; make sure there are no duplicates in the result.
+    c. Find the ID and name of each student who has taken at least one Comp. Sci.
+       course; make sure there are no duplicate names in the result.
+    d. Find the course_id, section_id, and building for each section of a
+       Biology course.
+    e. Output instructor names sorted by the ratio of their salary to their
+       department's budget (in ascending order).
+                                                                            [7]
+
+
+QUESTION 4
+--------------------------------------------------------------------------------
+[A] Explain the different types of attributes with neat sketching.
+                                                                            [7]
+
+[B] What is the significance of normalization in database design? Describe
+    different types of normalization with appropriate examples.
+                                                                            [7]
+
+
+QUESTION 5
+--------------------------------------------------------------------------------
+[A] Define various types of keys with appropriate examples and distinguish them
+    from one another.
+                                                                            [7]
+
+[B] Why and in which case Triggers can be used? What system privileges are
+    required to create a trigger on a table?
+                                                                            [7]
+
+
+QUESTION 6
+--------------------------------------------------------------------------------
+[A] i.  Define relationship and relationship set. Specify the total and partial
+        participation in the database management system.
+    ii. If you want to Lock after five consecutive failed connection attempts
+        to the JANE account, what will have to do in Oracle for this?
+                                                                    [4 + 3 = 7]
+
+[B] University wants to give scholarship to some students on the following
+    criteria:
+    i.   Students must be female.
+    ii.  Student do not get any other private scholarships such like DBBL
+         (Dutch-Bangla Bank Ltd.) scholarship.
+    iii. Grade must be at least 3.50.
+    iv.  Student should not be punished for any awful activity.
+
+    Create necessary table (yourself) and write necessary query for i, ii, iii
+    and iv.
+                                                                            [7]
+================================================================================

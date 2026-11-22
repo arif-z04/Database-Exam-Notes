@@ -1,0 +1,68 @@
+================================================================================
+PATUAKHALI SCIENCE AND TECHNOLOGY UNIVERSITY
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+DEPARTMENT OF COMPUTER AND COMMUNICATION ENGINEERING
+Dumki, Patuakhali-8602, Bangladesh
+================================================================================
+4th Semester (Level-2, Semester-II) Final Examination of B.Sc. Engg. (CSE)
+Exam: July-December 2024 | Session: 2022-2023
+Course Code: CCE-224 | Course Title: Database Sessional
+Credit Hour: 1.50 | Full Marks: 70 | Duration: 1 Hour 50 Minutes
+================================================================================
+
+1. Viva Voce with Database Project                              [25 Marks]
+--------------------------------------------------------------------------------
+   Evaluation of term project (schema design, UI integration, implementation)
+   and individual conceptual viva voce.
+
+
+2. SQL Server / Relational Query Lab Exam                      [20 Marks]
+--------------------------------------------------------------------------------
+   Create a Database as your Name+ID, import the university dataset, solve
+   the queries below, and finally export the database to desktop:
+
+   a) Find the total number of students in each department, but only include
+      departments with more than 100 students enrolled. Sort the results by
+      the total number of students in descending order.
+
+   b) Find departments where the total budget is less than the total salary
+      of all instructors in that department. Show department name, budget,
+      and total salary.
+
+   c) List all courses offered in the "Comp. Sci." department in Fall 2007,
+      along with the number of students enrolled in each course. Include only
+      courses with 1 to 5 enrollments.
+
+   d) For each department, find the course with the highest number of credits.
+      Include departments with no courses.
+
+   e) For each department, calculate the percentage of students who have a
+      CGPA > 3.5. Include only departments with at least 10 students.
+      Display: department name, total students, number of students with
+      CGPA > 3.5, and the calculated percentage.
+
+
+3. Database Trigger Implementation                             [20 Marks]
+--------------------------------------------------------------------------------
+   Write a trigger that automatically inserts a row into a table named
+   salary_audit every time an instructor's salary is updated in the
+   instructor table. The audit record should store:
+   - The instructor ID
+   - Old salary
+   - New salary
+   - The date/time of the update.
+
+
+4. Oracle Security & User Profile Management                   [20 Marks]
+--------------------------------------------------------------------------------
+   a) Create a new user with 'CSE' as user name and password 'logic123'.
+   b) Create a profile named SECURE_PROFILE to enforce password changes
+      every 45 days.
+   c) Assign the SECURE_PROFILE profile to user CSE.
+   d) Show that the user 'CSE' account status is EXPIRED after 45 days.
+   e) Re-enable the user 'CSE' you created.
+
+
+5. Lab Problem Solving & Ad-hoc Query Evaluation                [05 Marks]
+--------------------------------------------------------------------------------
+================================================================================

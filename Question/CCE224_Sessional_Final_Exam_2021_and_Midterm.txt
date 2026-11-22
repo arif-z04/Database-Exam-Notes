@@ -1,0 +1,70 @@
+================================================================================
+PATUAKHALI SCIENCE AND TECHNOLOGY UNIVERSITY
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+DEPARTMENT OF COMPUTER AND COMMUNICATION ENGINEERING
+Dumki, Patuakhali-8602, Bangladesh
+================================================================================
+ARCHIVE OF SESSIONAL & MIDTERM EXAMINATIONS (2021 / 18TH BATCH)
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: CCE 224 — Database Sessional Final Examination (July-December 2021)
+Level: 2, Semester: II | Credit: 2.00 | Full Marks: 70 | Duration: 80 Minutes
+--------------------------------------------------------------------------------
+1. Viva Voce                                                    [15 Marks]
+
+2. SQL Lab Exam                                                 [15 Marks]
+   a. Create a new course "CS-001", titled "Weekly Seminar", with 0 credits
+      or with 3 credits.
+   b. Create a section of this course in Autumn 2009, with sec_id of 1, and
+      with the location of section not yet specified.
+   c. Enroll every student in the Comp. Sci. department in the above section.
+   d. Delete enrollments in the above section where the student's name is Chavez.
+   e. Delete all takes tuples corresponding to any section of any course with
+      the word "database" as part of the title; ignore case when matching the
+      word with the title.
+
+3. Oracle Lab Exam                                              [20 Marks]
+   a. Start and run Oracle Database 10g using command prompt (password 1234).
+   b. Create a new user:
+      - Use your 'one word nick name' as user name.
+      - Use 'r + your registration number' as password.
+   c. Connect to the user you created.
+   d. Lock the user you created.
+   e. Unlock the user you created.
+
+4. Database Project Evaluation                                  [20 Marks]
+
+
+--------------------------------------------------------------------------------
+PART 2: CCE 223 — Database System Midterm Examination (July-December 2021)
+Level: 2, Semester: II | Credit: 3.00 | Full Marks: 15 | Duration: 60 Minutes
+--------------------------------------------------------------------------------
+1. a) Assume that two students are trying to register for a CCE 223 course in
+      which there is only one open seat. What component of a database system
+      prevents both students from being given that last seat? Explain with an
+      example.                                                             [3]
+   b) Explain the DBMS three schema architecture with an example.          [3]
+   c) Sketch and explain a simplified database system environment. Write some
+      more specific research topics in the field of database systems
+      nowadays.                                                            [4]
+   d) Differentiate between DBMS, RDBMS, and File-Based Systems with
+      examples.                                                            [5]
+
+
+--------------------------------------------------------------------------------
+PART 3: CCE 224 — Database System Sessional Midterm 1 (18th Batch)
+Level: 2, Semester: II | Credit: 1.50 | Full Marks: 15 | Duration: 60 Minutes
+--------------------------------------------------------------------------------
+1. (i)   Create a database named as your name. Create the course table in your
+         database and insert tuples as provided. After completion, export the
+         database to desktop.                                              [3]
+   (ii)  Find the names of those departments whose budget is higher than that
+         of Astronomy. List them in alphabetic order.                       [3]
+   (iii) Find the names of all instructors in the Computer Science department
+         whose salary is less than 90,000.                                 [3]
+   (iv)  Find the number of instructors in each department who taught courses
+         in the Spring 2010 semester.                                      [3]
+   (v)   Increase salaries of instructors whose salary is over $100,000 by 3%
+         and all others by 4.5%.                                           [3]
+================================================================================

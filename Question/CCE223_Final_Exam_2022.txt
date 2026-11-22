@@ -1,0 +1,189 @@
+================================================================================
+PATUAKHALI SCIENCE AND TECHNOLOGY UNIVERSITY
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+DEPARTMENT OF COMPUTER AND COMMUNICATION ENGINEERING
+Dumki, Patuakhali-8602, Bangladesh
+================================================================================
+Final Examination of B.Sc. Engineering in CSE
+Level: 2, Semester: II | Session: 2020-2021 | Exam: July-December 2022
+Course Code: CCE 223 | Course Title: Database System
+Credit: 03 | Time: 03 Hours | Full Marks: 70
+Instructions: Answer any 05 out of 06 Questions. (Split answers are highly discouraged)
+================================================================================
+
+QUESTION 1
+--------------------------------------------------------------------------------
+[A] Explain the various terminology with properties of the below RDBMS:
+
+    Table:
+    +--------+--------+---------+--------+
+    | EMP_ID | ENAME  | POST    | Salary |
+    +--------+--------+---------+--------+
+    | e1     | Rahul  | Clerk   | 20000  |
+    | e2     | Kapil  | Manager | 80000  |
+    | e3     | Mukesh | Clerk   | 20000  |
+    +--------+--------+---------+--------+
+                                                                            [4]
+
+[B] Consider the university database schema as follows:
+    classroom(building, room_number, capacity)
+    department(dept_name, building, budget)
+    course(course_id, title, dept_name, credits)
+    instructor(ID, name, dept_name, salary)
+    section(course_id, sec_id, semester, year, building, room_number, time_slot_id)
+    teaches(ID, course_id, sec_id, semester, year)
+    student(ID, name, dept_name, tot_cred)
+    takes(ID, course_id, sec_id, semester, year, grade)
+    advisor(s_ID, i_ID)
+    time_slot(time_slot_id, day, start_time, end_time)
+    prereq(course_id, prereq_id)
+
+    Write the relational algebra expression based on the query:
+    a. Find the ID and name of each instructor in the Physics department.
+    b. Find the ID and name of each instructor in a department located in the
+       building "Watson".
+    c. Find the ID and name of each student who has taken at least one course
+       in the "Comp. Sci." department.
+    d. Find the ID and name of each student who has taken at least one course
+       section in the year 2018.
+    e. Find the ID and name of each student who has not taken any course section
+       in the year 2018.
+                                                                            [5]
+
+[C] Draw the ER diagram of your 18 batch management system.
+                                                                            [3]
+
+[D] Consider the foreign-key constraint from the dept_name attribute of instructor
+    to the department relation. Give examples of inserts and deletes to these
+    relations that can cause a violation of the foreign-key constraint.
+    Follow above schema.
+                                                                            [2]
+
+
+QUESTION 2
+--------------------------------------------------------------------------------
+[A] Suppose you are given a relation grade_points(grade, points) that provides
+    a conversion from letter grades in the takes relation to numeric scores.
+    Given the preceding relation, and our university schema, write each of the
+    following queries in SQL. You may assume for simplicity that no takes tuple
+    has the null value for grade.
+
+    a. Find the total grade points earned by the student with ID '12345',
+       across all courses taken by the student.
+    b. Find the grade point average (GPA) for the above student, that is,
+       the total grade points divided by the total credits for the associated courses.
+    c. Find the ID and the grade-point average of each student.
+    d. Insert every student whose tot_cred attribute is greater than 100 as
+       an instructor in the same department, with a salary of 10,000 taka.
+                                                                            [6]
+
+[B] a. The SQL LIKE operator is case sensitive (in most systems), but the lower()
+       function on strings can be used to perform case-insensitive matching.
+       To show how, write a query that finds departments whose names contain
+       the string "sci" as a substring, regardless of the case.
+    b. Consider the SQL query:
+           select p.a1
+           from p, r1, r2
+           where p.a1 = r1.a1 or p.a1 = r2.a1;
+       Under what conditions does the preceding query select values of p.a1
+       that are either in r1 or in r2? Examine carefully the cases where either
+       r1 or r2 may be empty.
+    c. Using the university schema, write an SQL query to find the IDs of those
+       students who have retaken at least three distinct courses at least once
+       (i.e., the student has taken the course at least two times).
+                                                                    [2 + 2 + 1 = 5]
+
+[C] Differentiate between SQL, MySQL, and SQL Server.
+                                                                            [3]
+
+
+QUESTION 3
+--------------------------------------------------------------------------------
+[A] Perhaps the most important data items in any database system are the
+    passwords that control access to the database. Suggest a scheme for the
+    secure storage of passwords. Be sure that your scheme allows the system to
+    test passwords supplied by users who are attempting to log into the system.
+                                                                            [4]
+
+[B] During its execution, a transaction passes through several states, until it
+    finally commits or aborts. List all possible sequences of states through
+    which a transaction may pass. Explain why each state transition may occur.
+                                                                            [4]
+
+[C] Explain the transaction property with an example of transaction T1 and T2.
+                                                                            [4]
+
+[D] Consider this schedule of two transactions:
+
+    Schedule (a):
+    -----------------------------
+    T1              T2
+    -----------------------------
+    Read(X)
+                    Read(X)
+                    Write(Y)
+    Write(Y)
+    Commit
+                    Commit
+    -----------------------------
+
+    Schedule (b):
+    -----------------------------
+    T1              T2
+    -----------------------------
+    Read(A)
+                    Write(B)
+                    Write(A)
+    Commit
+    -----------------------------
+
+    Is this schedule: serializable? Conflict serializable? Or both?
+    Explain your own answer.
+                                                                            [2]
+
+
+QUESTION 4
+--------------------------------------------------------------------------------
+[A] UGC wants to give scholarship to some students on the following criteria:
+    a. Student must be of CSE Faculty of PSTU (02 in the student ID means
+       CSE Students).
+    b. Students must be female.
+    c. Student do not get any other private scholarships such like Ankur
+       scholarship.
+    d. Grade must be at least 3.75.
+    e. Student should not be punished for any awful activity.
+
+    Create necessary table (yourself) and write necessary query for
+    criteria a, b, c, d, and e.
+                                                                            [7]
+
+[B] Clarify the different types of database keys with examples.
+                                                                            [7]
+
+
+QUESTION 5
+--------------------------------------------------------------------------------
+[A] a. "An 'expired' account is different from a 'locked' account": explain
+       the statement with appropriate example.
+    b. "PASSWORD_REUSE_MAX or PASSWORD_REUSE_TIME are mutually exclusive" -
+       provide an explanation for the assertion with appropriate instance.
+                                                                    [3.5 + 3.5 = 7]
+
+[B] Explain what normalization is and provide specific examples for each
+    kind of normalization.
+                                                                            [7]
+
+
+QUESTION 6
+--------------------------------------------------------------------------------
+[A] Give an example which shows a statement-level BEFORE DELETE trigger on the
+    BOOKSHELF table. When a user attempts to delete a record from the BOOKSHELF
+    table, this trigger is executed and checks two system conditions: that the
+    day of the week is neither Friday nor Saturday, and that the Oracle username
+    (Student ID) of the account performing the delete include the Student ID’s
+    3rd and 4th digit equal "02" in respect of PSTU ID management of the students.
+                                                                            [7]
+
+[B] Describe the various types of attributes with an appropriate example.
+                                                                            [7]
+================================================================================

@@ -1,0 +1,197 @@
+================================================================================
+PATUAKHALI SCIENCE AND TECHNOLOGY UNIVERSITY
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+DEPARTMENT OF COMPUTER AND COMMUNICATION ENGINEERING
+Dumki, Patuakhali-8602, Bangladesh
+================================================================================
+Final Examination of B.Sc. Engineering in CSE
+Level: 2, Semester: II | Session: 2022-2023 | Exam: July-December 2024
+Course Code: CCE 223 | Course Title: Database System
+Credit: 03 | Time: 03 Hours | Full Marks: 70
+Instructions: Answer any 05 out of 06 Questions. (Split answers are highly discouraged)
+================================================================================
+
+QUESTION 1
+--------------------------------------------------------------------------------
+[A] a. List two reasons why null values might be introduced into a database.
+    b. Discuss the relative merits of imperative, functional, and declarative
+       languages.
+                                                                    [2 + 3 = 5]
+
+[B] Consider the university database schema as follows:
+    classroom(building, room_number, capacity)
+    department(dept_name, building, budget)
+    course(course_id, title, dept_name, credits)
+    instructor(ID, name, dept_name, salary)
+    section(course_id, sec_id, semester, year, building, room_number, time_slot_id)
+    teaches(ID, course_id, sec_id, semester, year)
+    student(ID, name, dept_name, tot_cred)
+    takes(ID, course_id, sec_id, semester, year, grade)
+    advisor(s_ID, i_ID)
+    time_slot(time_slot_id, day, start_time, end_time)
+    prereq(course_id, prereq_id)
+
+    Write the relational algebra expression based on each query:
+    a. Find the ID and name of each student who has a total credit value 
+       greater than 100.
+    b. Find the ID and name of each instructor who teaches at least one course 
+       in the "Biology" department.
+    c. Find the ID and title of each course that has been taught in a room 
+       numbered "100".
+    d. Find the ID and name of each student who has taken a course from the 
+       instructor with ID '10101'.
+    e. Find the ID and name of each instructor who has not taught any course 
+       in the semester 'Fall'.
+                                                                            [5]
+
+[C] Propose an Entity-Relationship (ER) model for a Hospital Management System,
+    clearly defining the entities, attributes, and relationships.
+                                                                            [3]
+
+[D] What are the differences between INNER JOIN, LEFT JOIN, RIGHT JOIN, and
+    FULL JOIN? Explain with a small example.
+                                                                            [3]
+
+
+QUESTION 2
+--------------------------------------------------------------------------------
+[A] Consider the relational database below, where the primary keys are underlined:
+    employee(ID, person_name, street, city)
+    works(ID, company_name, salary)
+    company(company_name, city)
+    manages(ID, manager_id)
+
+    Give an expression in SQL for each of the following queries:
+    a.) Find the ID, name, and city of residence of each employee who works for
+        "First Bank Corporation" and earns more than $10,000.
+    b.) Find the ID, name, and city of residence of each employee who works for
+        "First Bank Corporation" and lives in the same city as the company for
+        which they work.
+    c.) Find the ID of each employee who does not work for "First Bank Corporation".
+    d.) Find the ID of each employee who earns more than every employee of
+        "Small Bank Corporation".
+    e.) Assume that companies may be located in several cities. Find the name of
+        each company that is located in every city in which "Small Bank Corporation"
+        is located.
+    f.) Find the name of the company that has the most employees (or companies,
+        in the case where there is a tie for the most).
+    g.) Find the name of each company whose employees earn a higher salary, on
+        average, than the average salary at "First Bank Corporation".
+                                                                            [7]
+
+[B] Consider the foreign-key constraint from the ID attribute of the advisor
+    table to the ID attribute of the instructor table. This constraint ensures
+    that every advisor listed must be a valid instructor.
+    a) Insert Violations: Give a specific example of an INSERT into the advisor
+       table that would violate this foreign-key constraint. Explain why it fails.
+    b) Delete Violations: Now, consider the reverse dependency. The same ID in
+       the instructor table is referenced by the advisor table. Give a specific
+       example of a DELETE from the instructor table that would violate this
+       foreign-key constraint. Explain why it fails.
+    c) Cascading Actions: If the foreign key constraint were defined with
+       ON DELETE CASCADE, what would happen when the deletion from part (b)
+       is executed? Describe the precise effect on both the instructor and
+       advisor tables.
+                                                                            [4]
+
+[C] i. What are the Numeric Data Types in MySQL?
+    ii. What do you understand by % and _ in the LIKE statement?
+                                                                            [3]
+
+
+QUESTION 3
+--------------------------------------------------------------------------------
+[A] What is a trigger in MySQL? How do you implement it?
+                                                                            [4]
+
+[B] i. What is the role of the DBMS in handling data integrity and security?
+    ii. What is the difference between DELETE, TRUNCATE, and DROP in MySQL?
+                                                                            [4]
+
+[C] Explain ACID concept using a bank application scenario with account
+    transfers and a set of transactions that access and update data items.
+                                                                            [4]
+
+[D] Consider this schedule of transactions:
+
+    Schedule (a):
+    -----------------------------
+    T1              T2          T3
+    -----------------------------
+    R(A)
+    R(C)
+                    R(B)
+    W(A)
+                                R(A)
+                                W(C)
+                    W(B)
+    -----------------------------
+
+    Schedule (b):
+    -----------------------------
+    T1              T2          T3
+    -----------------------------
+                                R(A)
+                    R(A)
+                                W(A)
+                    R(B)
+                    W(B)
+    R(B)
+                                W(B)
+    -----------------------------
+
+    Is this schedule: serializable? Conflict serializable? Or both?
+    Explain your own answer.
+                                                                            [2]
+
+
+QUESTION 4
+--------------------------------------------------------------------------------
+[A] Describe attributes types with real example.
+                                                                            [7]
+
+[B] Define the following types of keys with suitable examples:
+    a) Primary Key
+    b) Candidate Key
+    c) Foreign Key
+    d) Composite Key
+                                                                            [7]
+
+
+QUESTION 5
+--------------------------------------------------------------------------------
+[A] What is Normalization in a database? Explain the different types (forms)
+    of normalization with suitable examples.
+                                                                            [7]
+
+[B] a) What is an entity in a database? Give two examples.
+    b) Differentiate between strong entity and weak entity with example diagrams.
+    c) Identify the entities from the following description:
+       "A university keeps records of Students, Courses, and Teachers.
+        Each student enrolls in multiple courses, and each course is taught
+        by one teacher."
+                                                                            [7]
+
+
+QUESTION 6
+--------------------------------------------------------------------------------
+[A] The Bangladesh Cyber Security Agency (BCSA) plans to offer a Cybersecurity
+    Training Grant to university students.
+    Selection is based on the following criteria:
+    i.   Student must be from the CSE or ICT department.
+    ii.  Student must have completed the course "Cryptography & Network Security."
+    iii. Student's CGPA > 3.60.
+    iv.  Student should not have any academic misconduct record.
+
+    a) Create the necessary table CyberStudents.
+    b) Insert sample data.
+    c) Write the SQL query to find eligible students.
+    d) Show Expected Output.
+    Give explanation of each part of the SQL query.
+                                                                            [7]
+
+[B] a) What are the different data types available in Oracle? Explain with examples.
+    b) How do you display a user profile in Oracle? How can you view the account
+       expiration dates of all users in Oracle?
+                                                                            [7]
+================================================================================
