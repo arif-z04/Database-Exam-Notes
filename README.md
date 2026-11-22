@@ -73,12 +73,6 @@ flowchart TD
     Q5["Question 5 (14m)<br>• Normalization: UNF ➔ 1NF ➔ 2NF ➔ 3NF ➔ BCNF (7m)<br>• Strong vs Weak Entities (Loan-Payment) (7m)"]
     Q6["Question 6 (14m)<br>• Signature Case-Study Grant/Scholarship SQL (7m)<br>• Oracle Security / User Profiles / Triggers (7m)"]
 
-    style Q1 fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
-    style Q2 fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
-    style Q3 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Q4 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Q5 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Q6 fill:#fce4ec,stroke:#c2185b,stroke-width:2px
 ```
 
 > 💡 **Quick Navigation:** For the detailed question-by-question mapping linking every sub-question directly to its exact solution, consult [Note/README_Exam_Master_Index.md](Note/README_Exam_Master_Index.md).
@@ -126,7 +120,7 @@ $$\text{Primary Key}(\text{Weak Entity}) = [\text{Primary Key of Identifying Str
 
 ---
 
-## 🚀 Recommended Exam Preparation Roadmap
+## Recommended Exam Preparation Roadmap
 
 1. **Step 1: Theory Foundations & ER Modeling**
    - Read [Note 01](Note/01_DBMS_Foundations_and_Architecture.md) and [Note 02](Note/02_ER_Modeling_Attributes_and_Relationships.md).
@@ -149,8 +143,8 @@ $$\text{Primary Key}(\text{Weak Entity}) = [\text{Primary Key of Identifying Str
 ## 👥 Acknowledgments & References
 
 - **Course Instructors:**
-  - **Prof. Dr. Md. Samsuzzaman** ("Sobuz Sir") — Professor, Dept. of CCE / CSE, PSTU
-  - **Prof. Golam Md. Muradul Bashir** ("Murad Sir") — Professor, Dept. of CCE / CSE, PSTU
+  - **Prof. Dr. Md. Samsuzzaman** — Professor, Dept. of CCE / CSE, PSTU
+  - **Prof. Golam Md. Muradul Bashir**  — Professor, Dept. of CCE / CSE, PSTU
 - **Textbooks & References:**
   - Abraham Silberschatz, Henry F. Korth, S. Sudarshan — *Database System Concepts* (6th/7th Edition)
   - Ramez Elmasri, Shamkant B. Navathe — *Fundamentals of Database Systems*
