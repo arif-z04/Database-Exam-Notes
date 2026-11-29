@@ -1,4 +1,4 @@
-# Note 10: Advanced SQL Analytics, Window Functions & PL/SQL Procedural Programming
+# Note 10: Advanced SQL Analytics, Window Functions & PL/SQL Procedural Programming [Murad Sir]
 
 > **Course:** CCE 223 / CCE 224 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -7,9 +7,9 @@
 
 ---
 
-## 1. Advanced SQL Concepts (From Prof. Murad Bashir's Lab Files)
+## 1. Advanced SQL Concepts [Murad Sir]
 
-### 1.1 Organizational Self-Joins (Employee-Manager Hierarchy)
+### 1.1 Organizational Self-Joins (Employee-Manager Hierarchy) [Murad Sir]
 A self-join joins a relation with itself by aliasing it into two distinct roles:
 
 ```sql
@@ -33,7 +33,7 @@ LEFT JOIN EMPLOYEES m ON e.manager_id = m.emp_id;
 
 ---
 
-### 1.2 Set Operators in Oracle
+### 1.2 Set Operators in Oracle [Murad Sir]
 - `UNION`: Combines distinct rows from both queries (removes duplicates, performs disk sort).
 - `UNION ALL`: Combines rows without removing duplicates (faster, no sorting).
 - `INTERSECT`: Returns rows common to both queries.
@@ -41,7 +41,7 @@ LEFT JOIN EMPLOYEES m ON e.manager_id = m.emp_id;
 
 ---
 
-## 2. Analytical & Window Functions (SQL OLAP Operations)
+## 2. Analytical & Window Functions (SQL OLAP Operations) [Murad Sir]
 *(From `Analytical-Window Functions.txt`)*
 
 Window functions compute aggregate-like calculations over a specified set of table rows (a "window") without collapsing the rows into a single summary tuple!
@@ -60,7 +60,7 @@ SELECT
 FROM Employees1;
 ```
 
-### 2.1 The Critical Differences Between Ranking Functions
+### 2.1 The Critical Differences Between Ranking Functions [Murad Sir]
 
 | Name | Salary | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` | Explanation |
 |---|---|---|---|---|---|
@@ -78,9 +78,9 @@ FROM Employees1;
 
 ---
 
-## 3. Procedural SQL (PL/SQL) Programming
+## 3. Procedural SQL (PL/SQL) Programming [Murad Sir]
 
-### 3.1 PL/SQL Block Structure
+### 3.1 PL/SQL Block Structure [Murad Sir]
 ```sql
 SET SERVEROUTPUT ON;
 
@@ -108,7 +108,7 @@ END;
 /
 ```
 
-### 3.2 Iterative Control Structures (Loops in PL/SQL)
+### 3.2 Iterative Control Structures (Loops in PL/SQL) [Murad Sir]
 1. **Basic Loop:**
    ```sql
    LOOP
@@ -132,7 +132,7 @@ END;
 
 ---
 
-## 4. Cursor Management: Implicit vs. Explicit Cursors
+## 4. Cursor Management: Implicit vs. Explicit Cursors [Murad Sir]
 
 ```mermaid
 graph TD
@@ -146,7 +146,7 @@ graph TD
 
 ---
 
-### 4.1 Implicit Cursors & Attribute Verification
+### 4.1 Implicit Cursors & Attribute Verification [Murad Sir]
 *(From `Implicit Cursor-Explicit Cursor 11-8-26.txt`)*
 
 When any DML statement (`UPDATE`, `DELETE`, `INSERT`) executes, Oracle automatically opens an internal cursor accessible via `SQL%`:
@@ -178,7 +178,7 @@ END;
 
 ---
 
-### 4.2 Explicit Cursors: Lifecycle & Multi-Row Fetching
+### 4.2 Explicit Cursors: Lifecycle & Multi-Row Fetching [Murad Sir]
 When a `SELECT` statement returns multiple rows, an explicit cursor must be declared:
 
 ```sql
@@ -214,7 +214,7 @@ END;
 
 ---
 
-### 4.3 Cursor FOR Loops (The Best-Practice Pattern)
+### 4.3 Cursor FOR Loops (The Best-Practice Pattern) [Murad Sir]
 Oracle provides an automated Cursor FOR Loop that eliminates the manual `OPEN`, `FETCH`, `%NOTFOUND` check, and `CLOSE`:
 
 ```sql

@@ -1,4 +1,4 @@
-# Note 08: Event-Driven Architecture — Database Triggers & Auditing
+# Note 08: Event-Driven Architecture — Database Triggers & Auditing [Murad Sir]
 
 > **Course:** CCE 223 / CCE 224 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -9,7 +9,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 Trigger Definition & Architectural Concept
+### 1.1 Trigger Definition & Architectural Concept [Murad Sir]
 - **Definition:** A database trigger is a named PL/SQL or SQL procedural block that is stored in the database catalog and **automatically executed (fired)** by the DBMS engine whenever a specified database event occurs.
 - **Triggers vs. Stored Procedures:**
   - *Stored Procedure:* Explicitly executed by an application program or user query via `EXEC procedure_name()`.
@@ -17,7 +17,7 @@
 
 ---
 
-### 1.2 System Privileges Required to Create Triggers
+### 1.2 System Privileges Required to Create Triggers [Murad Sir]
 *(Final Exam 2020, Q5[B] — 3 Marks)*
 
 To create and manage database triggers in Oracle:
@@ -28,7 +28,7 @@ To create and manage database triggers in Oracle:
 
 ---
 
-### 1.3 Classification & Typology of Triggers
+### 1.3 Classification & Typology of Triggers [Murad Sir]
 
 ```mermaid
 graph TD
@@ -54,7 +54,7 @@ graph TD
 
 ---
 
-### 1.4 Correlation Names / Pseudo-Records (`:NEW` and `:OLD`)
+### 1.4 Correlation Names / Pseudo-Records (`:NEW` and `:OLD`) [Murad Sir]
 Inside **Row-Level Triggers** (`FOR EACH ROW`), the DBMS provides access to column values before and after the modification:
 
 | Operation | `:OLD.column_name` | `:NEW.column_name` | Use Case |
@@ -69,7 +69,7 @@ Inside **Row-Level Triggers** (`FOR EACH ROW`), the DBMS provides access to colu
 
 ---
 
-### [Final Exam 2022, Q6[A]] — Statement-Level BEFORE DELETE Trigger with Day & ID Verification
+### [Final Exam 2022, Q6[A]] — Statement-Level BEFORE DELETE Trigger with Day & ID Verification [Murad Sir]
 > **Question:** Give an example which shows a statement-level `BEFORE DELETE` trigger on the `BOOKSHELF` table. When a user attempts to delete a record from the `BOOKSHELF` table, this trigger is executed and checks two system conditions: that the day of the week is neither Friday nor Saturday, and that the Oracle username of the account performing the delete includes the student ID's 3rd and 4th digits equal to "02" in respect of PSTU ID management. **[7 Marks — Advanced Exam Question]**
 
 **Complete Solution:**
@@ -114,7 +114,7 @@ END;
 
 ---
 
-### [Final Exam 2024, Q3[A]] — Trigger Implementation in MySQL
+### [Final Exam 2024, Q3[A]] — Trigger Implementation in MySQL [Sobuz Sir & Murad Sir]
 > **Question:** What is a trigger in MySQL? How do you implement it? **[4 Marks]**
 
 **Answer:**
@@ -139,7 +139,7 @@ END;
 
 ---
 
-### [Sessional Final Exam 2024, Q3] — Salary Audit History Trigger
+### [Sessional Final Exam 2024, Q3] — Salary Audit History Trigger [Murad Sir]
 > **Question:** Write a trigger that automatically inserts a row into a table named `salary_audit` every time an instructor's salary is updated in the `instructor` table. The audit record should store: the instructor ID, old salary, new salary, and the date/time of the update. **[20 Marks]**
 
 **Complete Solution:**
@@ -176,7 +176,7 @@ END;
 
 ---
 
-### [From Prof. Murad Bashir's Lab Series: `Trigger part4.txt`] — BEFORE Trigger for Value Coercion
+### [From Prof. Murad Bashir's Lab Series: `Trigger part4.txt`] — BEFORE Trigger for Value Coercion [Murad Sir]
 > **Scenario:** If an employee is inserted with salary $< 20000$, automatically coerce the salary to $20000$ before saving to disk.
 
 ```sql

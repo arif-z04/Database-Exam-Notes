@@ -1,4 +1,4 @@
-# Note 05: Practical Case Study — Scholarship & Grant Eligibility SQL Systems
+# Note 05: Practical Case Study — Scholarship & Grant Eligibility SQL Systems [Murad Sir & Sobuz Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Topic Profile:** The Signature PSTU 7-Mark Real-World DDL & Complex Query Problem  
@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Anatomy of the Problem & Exam Strategy
+## 1. Anatomy of the Problem & Exam Strategy [Murad Sir & Sobuz Sir]
 
 Across every single final examination at PSTU, the course teachers include an open-ended practical scenario where students must:
 1. **Design a clean relational schema** from written business requirements (`CREATE TABLE` with constraints).
@@ -22,7 +22,7 @@ To achieve full 7/7 marks, the answer must follow this complete four-step templa
 
 ---
 
-### [Final Exam 2024, Q6[A]] — BCSA Cybersecurity Training Grant
+### [Final Exam 2024, Q6[A]] — BCSA Cybersecurity Training Grant [Murad Sir]
 > **Question:**  
 > The Bangladesh Cyber Security Agency (BCSA) plans to offer a Cybersecurity Training Grant to university students. Selection is based on the following criteria:  
 > i. Student must be from the CSE or ICT department.  
@@ -109,7 +109,7 @@ ORDER BY cgpa DESC;
 
 ---
 
-### [Final Exam 2022, Q4[A]] — UGC Scholarship for PSTU CSE Faculty
+### [Final Exam 2022, Q4[A]] — UGC Scholarship for PSTU CSE Faculty [Murad Sir]
 > **Question:**  
 > UGC wants to give scholarships to students based on the following criteria:  
 > a. Student must be of CSE Faculty of PSTU (02 in the student ID means CSE Students).  
@@ -184,7 +184,7 @@ ORDER BY gpa DESC;
 
 ---
 
-### [Final Exam 2020, Q6[B]] — University Female Scholarship
+### [Final Exam 2020, Q6[B]] — University Female Scholarship [Murad Sir]
 > **Question:**  
 > University wants to give scholarship to some students on the following criteria:  
 > i. Students must be female.  

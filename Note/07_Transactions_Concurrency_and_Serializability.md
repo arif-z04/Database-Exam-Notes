@@ -1,4 +1,4 @@
-# Note 07: Transaction Processing, ACID Properties & Concurrency Control
+# Note 07: Transaction Processing, ACID Properties & Concurrency Control [Sobuz Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -9,7 +9,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 The Transaction Concept
+### 1.1 The Transaction Concept [Sobuz Sir]
 - **Definition:** A transaction is a single logical unit of program execution that accesses and possibly updates various data items.
 - **The Classic Fund Transfer Transaction ($T_1$ transferring $50 from Account $A$ to Account $B$):**
   ```sql
@@ -23,7 +23,7 @@
 
 ---
 
-### 1.2 ACID Properties (Deep Mathematical Analysis)
+### 1.2 ACID Properties (Deep Mathematical Analysis) [Sobuz Sir]
 *(Final Exam 2022 Q3[C] & Final Exam 2024 Q3[C] — 4 Marks)*
 
 ```mermaid
@@ -57,7 +57,7 @@ graph TD
 
 ---
 
-### 1.3 Transaction State Machine & Transitions
+### 1.3 Transaction State Machine & Transitions [Sobuz Sir]
 *(Final Exam 2022, Q3[B] — 4 Marks)*
 
 ```mermaid
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 ---
 
-### 1.4 Serializability Theory & Precedence Graphs
+### 1.4 Serializability Theory & Precedence Graphs [Sobuz Sir]
 *(Final Exam 2022 Q3[D] & Final Exam 2024 Q3[D] — Tested Every Year)*
 
 1. **Conflicting Operations:** Two operations $I_i$ and $I_j$ of transactions $T_i$ and $T_j$ conflict if and only if:
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ---
 
-### [Final Exam 2024, Q3[D]] — Conflict Serializability Testing of Concurrent Schedules
+### [Final Exam 2024, Q3[D]] — Conflict Serializability Testing of Concurrent Schedules [Sobuz Sir]
 > **Question:** Consider the schedule of transactions:  
 >
 > | Schedule (a) | | | | Schedule (b) | | |
@@ -169,7 +169,7 @@ $$V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrig
 
 ---
 
-### [Final Exam 2022, Q3[D]] — Conflict Serializability of 2-Transaction Schedule
+### [Final Exam 2022, Q3[D]] — Conflict Serializability of 2-Transaction Schedule [Sobuz Sir]
 > **Question:** Consider this schedule:  
 >
 > | T1 | T2 |
@@ -196,9 +196,9 @@ $$V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrig
 
 ---
 
-### [Final Exam 2020, Q2[B]] — The Lost Update Anomaly in Read Committed vs. Repeatable Read
-> **Question:** The lost update anomaly is said to occur if a transaction $T_j$ reads a data item, then another transaction $T_k$ writes the data item, after which $T_j$ writes the data item, ignoring $T_k$'s write.  
-> a. Give an example schedule showing the lost update anomaly.  
+### [Final Exam 2020, Q2[B]] — The Lost Update Anomaly in Read Committed vs. Repeatable Read [Sobuz Sir]
+> **Question:** The lost update anomaly is said to occur if a transaction $T_j$ reads a data item, then another transaction $T_k$ writes the data item (possibly based on a previous read), after which $T_j$ writes the data item, ignoring $T_k$'s write.  
+> a. Give an example of a schedule showing the lost update anomaly.  
 > b. Show that it is possible with Read Committed isolation level.  
 > c. Explain why it is impossible with Repeatable Read isolation level. **[4 Marks]**
 
@@ -230,7 +230,7 @@ Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ b
 
 ---
 
-### [Final Exam 2020, Q2[C]] — Snapshot Isolation in Airline Booking Systems
+### [Final Exam 2020, Q2[C]] — Snapshot Isolation in Airline Booking Systems [Sobuz Sir]
 > **Question:** Consider an airline database using snapshot isolation. Describe a scenario where a non-serializable execution occurs, but the airline accepts it to gain better performance. **[3 Marks]**
 
 **Answer:**

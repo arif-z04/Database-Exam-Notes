@@ -1,4 +1,4 @@
-# Note 02: Conceptual Modeling — Entity-Relationship (ER) Model, Attributes & Relationships
+# Note 02: Conceptual Modeling — Entity-Relationship (ER) Model, Attributes & Relationships [Murad Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -10,19 +10,19 @@
 
 ## 1. Core Theoretical Concepts
 
-### 1.1 ER Model vs. ER Diagram
+### 1.1 ER Model vs. ER Diagram [Murad Sir]
 - **Entity-Relationship (ER) Model:** A high-level, abstract conceptual data model framework proposed by Peter Chen (1976) that perceives the real-world enterprise as a collection of basic objects (entities) and relationships among these objects.
 - **Entity-Relationship Diagram (ERD):** The graphical representation and visual language used to depict the conceptual schema designed under the ER model.
 
 ---
 
-### 1.2 Entities & Entity Sets
+### 1.2 Entities & Entity Sets [Murad Sir]
 - **Entity:** An object or thing in the real world that is distinguishable from all other objects (e.g., a specific student named *Rahim*, a bank account *A-101*).
 - **Entity Set:** A collection of all entities of the same type that share the same properties or attributes (e.g., the `STUDENT` entity set, the `INSTRUCTOR` entity set).
 
 ---
 
-### 1.3 Comprehensive Taxonomy of Attribute Types
+### 1.3 Comprehensive Taxonomy of Attribute Types [Murad Sir]
 
 ```mermaid
 classDiagram
@@ -67,7 +67,7 @@ classDiagram
 
 ---
 
-### 1.4 Relationships, Mapping Cardinalities & Participation
+### 1.4 Relationships, Mapping Cardinalities & Participation [Murad Sir]
 
 1. **Relationship Set:** A mathematical relation among $n \ge 2$ entities:
    $$R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}$$
@@ -86,7 +86,7 @@ classDiagram
 
 ---
 
-### 1.5 Advanced Structural Rule: Placement of Relationship Attributes
+### 1.5 Advanced Structural Rule: Placement of Relationship Attributes [Murad Sir]
 *(From Prof. Murad Bashir's lecture: `The cardinality ratio of a relationship can affect the placement of relationship attributes 8-9-26.pptx`)*
 
 - **Theoretical Principle:** Where should a descriptive attribute (e.g., `access_date`, `date_hired`, `grade`) be placed?
@@ -101,7 +101,7 @@ classDiagram
 
 ---
 
-### 1.6 Weak Entity Sets (Deep Architectural Analysis)
+### 1.6 Weak Entity Sets (Deep Architectural Analysis) [Murad Sir]
 *(From Prof. Murad Bashir's lecture: `Weak_Entity_Loan_Payment_Explanation 9-9-26.pptx`)*
 
 ```mermaid
@@ -129,7 +129,7 @@ flowchart LR
 
 ---
 
-### [Final Exam 2020 Q4[A], 2022 Q6[B], 2024 Q4[A]] — Attribute Types with Real Examples
+### [Final Exam 2020 Q4[A], 2022 Q6[B], 2024 Q4[A]] — Attribute Types with Real Examples [Murad Sir]
 > **Question:** Describe the various types of attributes with neat sketching and appropriate real-world examples. **[7 Marks — Invariant Question appearing every year]**
 
 **Answer:**
@@ -183,7 +183,7 @@ Consider a real-world **University Student Database** entity `Student`:
 
 ---
 
-### [Final Exam 2020, Q6[A][i]] — Relationships & Participation Constraints
+### [Final Exam 2020, Q6[A][i]] — Relationships & Participation Constraints [Murad Sir]
 > **Question:** Define relationship and relationship set. Specify the total and partial participation in the database management system. **[4 Marks]**
 
 **Answer:**
@@ -209,7 +209,7 @@ Total Participation (Double Line)         Partial Participation (Single Line)
 
 ---
 
-### [Final Exam 2024, Q5[B]] — Entity Concepts, Strong vs. Weak Entities & Entity Identification
+### [Final Exam 2024, Q5[B]] — Entity Concepts, Strong vs. Weak Entities & Entity Identification [Murad Sir]
 > **Question:**  
 > a) What is an entity in a database? Give two examples. **[2 Marks]**  
 > b) Differentiate between strong entity and weak entity with example diagrams. **[3 Marks]**  
@@ -259,7 +259,7 @@ From the text: *"A university keeps records of Students, Courses, and Teachers. 
 
 ---
 
-### [Final Exam 2024, Q1[C]] — ER Diagram: Hospital Management System
+### [Final Exam 2024, Q1[C]] — ER Diagram: Hospital Management System [Murad Sir & Sobuz Sir]
 > **Question:** Propose an Entity-Relationship (ER) model for a Hospital Management System, clearly defining the entities, attributes, and relationships. **[3 Marks]**
 
 **Answer:**
@@ -320,7 +320,7 @@ erDiagram
 
 ---
 
-### [Final Exam 2022, Q1[C]] — ER Diagram: 18th Batch Management System
+### [Final Exam 2022, Q1[C]] — ER Diagram: 18th Batch Management System [Murad Sir]
 > **Question:** Draw the ER diagram of your 18 batch management system. **[3 Marks]**
 
 **Answer:**

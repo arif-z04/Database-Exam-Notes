@@ -1,4 +1,4 @@
-# Note 09: Database Administration (DBA), Security & Oracle User Profiles
+# Note 09: Database Administration (DBA), Security & Oracle User Profiles [Murad Sir & Sobuz Sir]
 
 > **Course:** CCE 223 / CCE 224 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -10,7 +10,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 Secure Password Storage Architecture
+### 1.1 Secure Password Storage Architecture [Sobuz Sir & Murad Sir]
 *(Final Exam 2022, Q3[A] — 4 Marks)*
 
 ```mermaid
@@ -43,7 +43,7 @@ sequenceDiagram
 
 ---
 
-### 1.2 Oracle Profiles & Account Management
+### 1.2 Oracle Profiles & Account Management [Murad Sir]
 
 An Oracle **Profile** is a set of resource and password limits assigned to database users to control system resources and enforce security policies.
 
@@ -63,7 +63,7 @@ CREATE PROFILE secure_user_profile LIMIT
 
 ---
 
-### [Final Exam 2022, Q5[A][a]] — "Expired" Account vs. "Locked" Account
+### [Final Exam 2022, Q5[A][a]] — "Expired" Account vs. "Locked" Account [Murad Sir]
 > **Question:** *"An 'expired' account is different from a 'locked' account"* — explain the statement with appropriate examples. **[3.5 Marks]**
 
 **Answer:**
@@ -77,7 +77,7 @@ CREATE PROFILE secure_user_profile LIMIT
 
 ---
 
-### [Final Exam 2022, Q5[A][b]] — Mutual Exclusivity of Password Reuse Parameters
+### [Final Exam 2022, Q5[A][b]] — Mutual Exclusivity of Password Reuse Parameters [Murad Sir]
 > **Question:** *"PASSWORD_REUSE_MAX or PASSWORD_REUSE_TIME are mutually exclusive"* — provide an explanation for this assertion with an appropriate instance. **[3.5 Marks]**
 
 **Answer:**
@@ -98,7 +98,7 @@ CREATE PROFILE secure_user_profile LIMIT
 
 ---
 
-### [Final Exam 2020, Q6[A][ii]] — Lock Account After 5 Failed Connection Attempts in Oracle
+### [Final Exam 2020, Q6[A][ii]] — Lock Account After 5 Failed Connection Attempts in Oracle [Murad Sir]
 > **Question:** If you want to lock after five consecutive failed connection attempts to the JANE account, what will have to do in Oracle for this? **[3.5 Marks]**
 
 **Answer:**
@@ -123,7 +123,7 @@ To lock the `JANE` account after 5 consecutive failed login attempts:
 
 ---
 
-### [Final Exam 2024, Q6[B]] — Oracle Data Types, User Profiles & Expiration Views
+### [Final Exam 2024, Q6[B]] — Oracle Data Types, User Profiles & Expiration Views [Murad Sir]
 > **Question:**  
 > a) What are the different data types available in Oracle? Explain with examples. **[3.5 Marks]**  
 > b) How do you display a user profile in Oracle? How can you view the account expiration dates of all users in Oracle? **[3.5 Marks]**
@@ -167,7 +167,7 @@ To lock the `JANE` account after 5 consecutive failed login attempts:
 
 ---
 
-### [Sessional Final Exam 2024, Q4] — Complete Oracle Profile Lifecycle Script
+### [Sessional Final Exam 2024, Q4] — Complete Oracle Profile Lifecycle Script [Murad Sir]
 > **Task:** Create profile `SECURE_PROFILE` to change passwords every 45 days, assign to `CSE`, show expired status, and re-enable user.
 
 ```sql

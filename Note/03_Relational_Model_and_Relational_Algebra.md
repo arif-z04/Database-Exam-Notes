@@ -1,15 +1,16 @@
-# Note 03: The Relational Model, Database Keys & Formal Relational Algebra
+# Note 03: The Relational Model, Database Keys & Formal Relational Algebra [Sobuz Sir & Murad Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
 > - Prof. Dr. Md. Samsuzzaman: `ch2(1).pptx.pdf` (Relational Model & Relational Algebra)  
+> - Prof. Golam Md. Muradul Bashir: `Database Design Using the E-R Model.pptx` (Keys Theory)  
 > **Exam Coverage:** Final 2020 (Q2[A], Q2[D], Q5[A]), Final 2022 (Q1[B], Q4[B]), Final 2024 (Q1[B], Q4[B])
 
 ---
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 Mathematical Structure of the Relational Model
+### 1.1 Mathematical Structure of the Relational Model [Sobuz Sir]
 - **Domain ($D$):** A set of atomic, indivisible values.
 - **Relation Schema ($R$):** Denoted by $R(A_1, A_2, \dots, A_n)$, where $R$ is the relation name and $A_1, \dots, A_n$ is the list of attributes.
 - **Relation Instance ($r(R)$):** A relation $r$ over schema $R$ is a finite subset of the Cartesian product of the domains of its attributes:
@@ -18,7 +19,7 @@
 
 ---
 
-### 1.2 Formal Taxonomy of Database Keys
+### 1.2 Formal Taxonomy of Database Keys [Sobuz Sir & Murad Sir]
 *(100% Guaranteed Final Exam Question appearing in 2020, 2022, and 2024)*
 
 ```mermaid
@@ -62,7 +63,7 @@ graph TD
 
 ---
 
-### 1.3 Relational Algebra Operators
+### 1.3 Relational Algebra Operators [Sobuz Sir]
 
 #### Fundamental Operators:
 1. **Select ($\sigma_p(r)$):** Selects tuples that satisfy predicate $p$.
@@ -86,7 +87,7 @@ graph TD
 
 ---
 
-### [Final Exam 2024, Q1[B]] — Relational Algebra Queries (University Schema)
+### [Final Exam 2024, Q1[B]] — Relational Algebra Queries (University Schema) [Sobuz Sir]
 > **Question:** Consider the university database schema:  
 > `classroom(building, room_number, capacity)`  
 > `department(dept_name, building, budget)`  
@@ -97,6 +98,8 @@ graph TD
 > `student(ID, name, dept_name, tot_cred)`  
 > `takes(ID, course_id, sec_id, semester, year, grade)`  
 > `advisor(s_ID, i_ID)`  
+> `time_slot(time_slot_id, day, start_time, end_time)`  
+> `prereq(course_id, prereq_id)`  
 > Write the relational algebra expression for each of the following queries: **[5 Marks]**
 
 **Answers:**
@@ -121,7 +124,7 @@ $$\text{Result} = \text{All\_Instructors} - \text{Fall\_Instructors}$$
 
 ---
 
-### [Final Exam 2022, Q1[B]] — Relational Algebra Queries (University Schema)
+### [Final Exam 2022, Q1[B]] — Relational Algebra Queries (University Schema) [Sobuz Sir]
 > **Question:** Write relational algebra expressions for the university schema queries: **[5 Marks]**
 
 **Answers:**
@@ -145,7 +148,7 @@ $$\text{Result} = \text{All\_Students} - \text{Students\_2018}$$
 
 ---
 
-### [Final Exam 2020, Q2[A]] — Relational Algebra Queries (Employee-Company Schema)
+### [Final Exam 2020, Q2[A]] — Relational Algebra Queries (Employee-Company Schema) [Sobuz Sir]
 > **Question:** Consider the relational database:  
 > `employee(e_name, street, city)`  
 > `works(e_name, c_name, salary)`  
@@ -174,7 +177,7 @@ $$\text{Result} = \text{All\_Employees} - \text{First\_Bank\_Employees}$$
 
 ---
 
-### [Final Exam 2024 Q4[B], 2022 Q4[B], 2020 Q5[A]] — Database Keys Defined with Examples
+### [Final Exam 2024 Q4[B], 2022 Q4[B], 2020 Q5[A]] — Database Keys Defined with Examples [Sobuz Sir & Murad Sir]
 > **Question:** Define the following types of keys with suitable examples: a) Primary Key, b) Candidate Key, c) Foreign Key, d) Composite Key. **[7 Marks — Invariant Exam Question]**
 
 **Answer:**

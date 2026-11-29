@@ -1,4 +1,4 @@
-# Note 06: Relational Database Design Theory & Normalization
+# Note 06: Relational Database Design Theory & Normalization [Murad Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -9,7 +9,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 Pitfalls in Bad Relational Designs (Anomalies)
+### 1.1 Pitfalls in Bad Relational Designs (Anomalies) [Murad Sir]
 A poorly designed relational schema that combines unrelated entities causes severe anomalies:
 
 ```
@@ -30,7 +30,7 @@ BAD TABLE: Student_Course_Dept
 
 ---
 
-### 1.2 Functional Dependencies (FD)
+### 1.2 Functional Dependencies (FD) [Murad Sir]
 - **Formal Definition:** Given a relation schema $R$, a functional dependency $\alpha \to \beta$ holds on $R$ if, in any legal relation instance $r(R)$, for all pairs of tuples $t_1, t_2 \in r$:
   $$t_1[\alpha] = t_2[\alpha] \implies t_1[\beta] = t_2[\beta]$$
   *(Values of attribute set $\alpha$ uniquely determine values of attribute set $\beta$).*
@@ -40,7 +40,7 @@ BAD TABLE: Student_Course_Dept
 
 ---
 
-### 1.3 Armstrong's Axioms (Sound & Complete Inference Rules)
+### 1.3 Armstrong's Axioms (Sound & Complete Inference Rules) [Murad Sir]
 *(From Prof. Murad Bashir's lecture slides)*
 
 1. **Reflexivity Rule:** If $\beta \subseteq \alpha$, then $\alpha \to \beta$.
@@ -55,7 +55,7 @@ BAD TABLE: Student_Course_Dept
 
 ---
 
-### 1.4 Attribute Closure Algorithm ($X^+$) & Candidate Keys
+### 1.4 Attribute Closure Algorithm ($X^+$) & Candidate Keys [Murad Sir]
 - **Algorithm to compute $X^+$ under FD set $F$:**
   1. $\text{result} := X$;
   2. While (changes occur to $\text{result}$):
@@ -68,14 +68,14 @@ BAD TABLE: Student_Course_Dept
 
 ---
 
-### 1.5 Lossless-Join Decomposition Property
+### 1.5 Lossless-Join Decomposition Property [Murad Sir]
 A decomposition of schema $R$ into $R_1$ and $R_2$ is **Lossless-Join** with respect to FD set $F$ if and only if:
 $$(R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+$$
 *(The common attributes must form a superkey of at least one of the decomposed tables).*
 
 ---
 
-## 2. Complete Step-by-Step Normalization Guide (UNF to 5NF)
+## 2. Complete Step-by-Step Normalization Guide (UNF to 5NF) [Murad Sir]
 
 ```mermaid
 flowchart TD
@@ -97,7 +97,7 @@ flowchart TD
 
 ---
 
-### 2.1 Unnormalized Form (UNF) to First Normal Form (1NF)
+### 2.1 Unnormalized Form (UNF) to First Normal Form (1NF) [Murad Sir]
 
 **Unnormalized Table (UNF):** Multi-valued attributes / repeating groups present:
 
@@ -120,7 +120,7 @@ flowchart TD
 
 ---
 
-### 2.2 First Normal Form (1NF) to Second Normal Form (2NF)
+### 2.2 First Normal Form (1NF) to Second Normal Form (2NF) [Murad Sir]
 
 Consider the 1NF table:
 $$\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}}, \text{Student\_Name}, \text{Project\_Title})$$
@@ -140,7 +140,7 @@ $$\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}}, \text{Stu
 
 ---
 
-### 2.3 Second Normal Form (2NF) to Third Normal Form (3NF)
+### 2.3 Second Normal Form (2NF) to Third Normal Form (3NF) [Murad Sir]
 
 Consider the 2NF table:
 $$\text{Student\_Exam}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID}, \text{Dept\_Name}, \text{Dept\_Head})$$
@@ -161,7 +161,7 @@ $$\text{Student\_Exam}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID}
 
 ---
 
-### 2.4 Third Normal Form (3NF) to Boyce-Codd Normal Form (BCNF)
+### 2.4 Third Normal Form (3NF) to Boyce-Codd Normal Form (BCNF) [Murad Sir]
 
 **Rule for BCNF:** A relation is in BCNF if and only if for **every** non-trivial functional dependency $X \to Y$, $X$ is a **Superkey**.
 
@@ -183,7 +183,7 @@ Consider relation `Student_Advisor(Student, Subject, Advisor)`:
 
 ---
 
-### 2.5 Fourth Normal Form (4NF) & Fifth Normal Form (5NF)
+### 2.5 Fourth Normal Form (4NF) & Fifth Normal Form (5NF) [Murad Sir]
 
 1. **Multivalued Dependency (MVD):** Denoted $\alpha \twoheadrightarrow \beta$. Holds when the presence of a pair of tuples implies the presence of other tuples with the same $\alpha$ but swapped $\beta$ values.
    - *Example:* `Instructor(ID, Mobile_No, Hobby)`. Mobile numbers and hobbies are mutually independent. If an instructor has 2 phones and 3 hobbies, 6 tuples must exist.
@@ -198,7 +198,7 @@ Consider relation `Student_Advisor(Student, Subject, Advisor)`:
 
 ---
 
-### [Final Exam 2024 Q5[A], 2022 Q5[B], 2020 Q4[B]] — Normalization Explained with Examples
+### [Final Exam 2024 Q5[A], 2022 Q5[B], 2020 Q4[B]] — Normalization Explained with Examples [Murad Sir]
 > **Question:** What is Normalization in a database? What is its significance in database design? Explain the different types (forms) of normalization with suitable examples. **[7 Marks — Invariant Exam Question]**
 
 **Answer Structure for Full Marks:**

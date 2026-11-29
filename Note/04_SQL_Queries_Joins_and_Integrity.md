@@ -1,4 +1,4 @@
-# Note 04: Structured Query Language (SQL) — Queries, Joins & Referential Integrity
+# Note 04: Structured Query Language (SQL) — Queries, Joins & Referential Integrity [Sobuz Sir & Murad Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -10,7 +10,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 SQL Data Types & Pattern Matching
+### 1.1 SQL Data Types & Pattern Matching [Sobuz Sir & Murad Sir]
 - **Numeric Data Types in MySQL:** `TINYINT`, `SMALLINT`, `MEDIUMINT`, `INT` / `INTEGER`, `BIGINT`, `DECIMAL(p, s)` (exact fixed-point), `FLOAT`, `DOUBLE` (floating-point).
 - **Pattern Matching (`LIKE` Operator):**
   - `%` (Percent): Matches any sequence of zero or more characters.
@@ -19,7 +19,7 @@
 
 ---
 
-### 1.2 Comprehensive Analysis of Joins with Concrete Example
+### 1.2 Comprehensive Analysis of Joins with Concrete Example [Sobuz Sir & Murad Sir]
 *(Final Exam 2024, Q1[D] — 3 Marks)*
 
 Consider two sample tables:
@@ -63,7 +63,7 @@ graph LR
 
 ---
 
-### 1.3 Referential Integrity & Foreign Key Violations
+### 1.3 Referential Integrity & Foreign Key Violations [Sobuz Sir & Murad Sir]
 *(Final Exam 2022 Q1[D] & Final Exam 2024 Q2[B] — 4 Marks)*
 
 Consider the foreign key constraint:
@@ -93,7 +93,7 @@ $$\text{advisor}(s\_ID, i\_ID) \quad \text{FOREIGN KEY } (i\_ID) \text{ REFERENC
 
 ---
 
-### [Final Exam 2024, Q2[A]] — 7 Complex SQL Queries (Employee-Company-Manages Schema)
+### [Final Exam 2024, Q2[A]] — 7 Complex SQL Queries (Employee-Company-Manages Schema) [Sobuz Sir]
 > **Question:** Consider the relational database:  
 > `employee(ID, person_name, street, city)`  
 > `works(ID, company_name, salary)`  
@@ -187,8 +187,8 @@ HAVING AVG(salary) > (
 
 ---
 
-### [Final Exam 2022, Q2[A]] — University GPA Calculations with Grade Points Table
-> **Question:** Suppose you are given a relation `grade_points(grade, points)` that provides a conversion from letter grades to numeric scores. Write SQL queries for: **[6 Marks]**
+### [Final Exam 2022, Q2[A]] — University GPA Calculations with Grade Points Table [Sobuz Sir]
+> **Question:** Suppose you are given a relation `grade_points(grade, points)` that provides a conversion from letter grades in the takes relation to numeric scores. Write SQL queries for: **[6 Marks]**
 
 **Answers:**
 
@@ -229,7 +229,7 @@ WHERE tot_cred > 100;
 
 ---
 
-### [Final Exam 2022, Q2[B]] — Advanced SQL Predicate & Case-Insensitive Queries
+### [Final Exam 2022, Q2[B]] — Advanced SQL Predicate & Case-Insensitive Queries [Sobuz Sir]
 > **Question:**  
 > a. The SQL `LIKE` operator is case-sensitive, but `LOWER()` can be used. Write a query that finds departments whose names contain 'sci' as a substring regardless of case. **[2 Marks]**  
 > b. Consider the SQL query:  
@@ -255,15 +255,6 @@ WHERE LOWER(dept_name) LIKE '%sci%';
 #### c. Retaken Courses Query:
 ```sql
 SELECT ID
-FROM takes
-GROUP BY ID, course_id
-HAVING COUNT(*) >= 2
-GROUP BY ID
-HAVING COUNT(DISTINCT course_id) >= 3;
-```
-*Clean query using subquery:*
-```sql
-SELECT ID
 FROM (
     SELECT ID, course_id
     FROM takes
@@ -276,7 +267,7 @@ HAVING COUNT(DISTINCT course_id) >= 3;
 
 ---
 
-### [Final Exam 2020, Q3] — University SQL Queries
+### [Final Exam 2020, Q3] — University SQL Queries [Sobuz Sir & Murad Sir]
 > **Question:** Write SQL queries on University database for: **[7 Marks]**  
 > a. Find the titles of courses in the Comp. Sci. department that have 3 credits.  
 > b. Find IDs of all students taught by an instructor named Einstein (no duplicates).  

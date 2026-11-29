@@ -1,4 +1,4 @@
-# Note 01: DBMS Foundations, Architectural Paradigms & Fundamentals
+# Note 01: DBMS Foundations, Architectural Paradigms & Fundamentals [Sobuz Sir & Murad Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -10,7 +10,7 @@
 
 ## 1. Core Theoretical Foundations
 
-### 1.1 Data Explosion & The Need for DBMS
+### 1.1 Data Explosion & The Need for DBMS [Sobuz Sir]
 - **Data Growth Context:** From gigabytes to exabytes and zettabytes (1 ZB = $10^{21}$ bytes). Examples include the Large Hadron Collider generating ~500 Exabytes/day, millions of emails/sec, and video streaming.
 - **Big Data Dimensions (The 3Vs):**
   1. **Volume:** Extreme magnitude of stored and streaming data.
@@ -19,7 +19,7 @@
 
 ---
 
-### 1.2 File-Processing Systems vs. Database Management Systems (DBMS)
+### 1.2 File-Processing Systems vs. Database Management Systems (DBMS) [Murad Sir & Sobuz Sir]
 
 | Feature / Dimension | Traditional File-Processing System | Database Management System (DBMS) |
 |---|---|---|
@@ -34,7 +34,7 @@
 
 ---
 
-### 1.3 The ANSI/SPARC Three-Schema Architecture & Data Independence
+### 1.3 The ANSI/SPARC Three-Schema Architecture & Data Independence [Sobuz Sir]
 
 ```mermaid
 flowchart TD
@@ -70,7 +70,7 @@ flowchart TD
 
 ---
 
-### 1.4 Relational Database Terminology & Properties
+### 1.4 Relational Database Terminology & Properties [Sobuz Sir & Murad Sir]
 
 - **Relation:** A two-dimensional table representing an entity set or relationship.
 - **Tuple:** A single row in a relation representing an individual entity instance or record.
@@ -85,7 +85,7 @@ flowchart TD
 
 ---
 
-### [Final Exam 2020, Q1[A]] — 5 Responsibilities of a DBMS
+### [Final Exam 2020, Q1[A]] — 5 Responsibilities of a DBMS [Sobuz Sir]
 > **Question:** Write the five responsibilities of a database-management system. For each responsibility, explain the problems that would arise if the responsibility were not discharged. **[4 Marks]**
 
 **Answer:**
@@ -109,7 +109,7 @@ A Database Management System (DBMS) discharges five fundamental system responsib
 
 ---
 
-### [Final Exam 2020, Q1[B] & Midterm 2021, Q1[a]] — The Concurrency Seat Reservation Race Condition
+### [Final Exam 2020, Q1[B] & Midterm 2021, Q1[a]] — The Concurrency Seat Reservation Race Condition [Sobuz Sir]
 > **Question:** Assume that three students (or two students) are trying to register for a database course (CCE 223) in which there is only one open seat remaining. What component of a database system prevents all students from being given that last seat? Explain with an example. **[4 Marks]**
 
 **Answer:**
@@ -151,7 +151,7 @@ sequenceDiagram
 
 ---
 
-### [Final Exam 2020, Q1[C]] — Characteristics of the Database Approach vs. Traditional Files
+### [Final Exam 2020, Q1[C]] — Characteristics of the Database Approach vs. Traditional Files [Sobuz Sir]
 > **Question:** Discuss the main characteristics of the database approach and how it differs from traditional file systems. **[3 Marks]**
 
 **Answer:**
@@ -163,7 +163,7 @@ The database approach differs fundamentally from file systems through four self-
 
 ---
 
-### [Final Exam 2020, Q1[D]] — Declarative Query Language vs. Procedural Language Library
+### [Final Exam 2020, Q1[D]] — Declarative Query Language vs. Procedural Language Library [Sobuz Sir]
 > **Question:** List at least two reasons why database systems support data manipulation using a declarative query language, instead of just providing a library of procedural language functions to carry out data manipulation. **[3 Marks]**
 
 **Answer:**
@@ -175,7 +175,7 @@ The database approach differs fundamentally from file systems through four self-
 
 ---
 
-### [Final Exam 2022, Q1[A]] — RDBMS Terminology and Properties
+### [Final Exam 2022, Q1[A]] — RDBMS Terminology and Properties [Murad Sir]
 > **Question:** Explain the various terminology with properties of the below RDBMS: **[4 Marks]**
 >
 > | EMP_ID | ENAME | POST | Salary |
@@ -210,7 +210,7 @@ Tuple 3 ──>│    e3    │  Mukesh  │  Clerk   │  20000   │
 
 ---
 
-### [Final Exam 2024, Q1[A][a]] — Reasons for Null Values
+### [Final Exam 2024, Q1[A][a]] — Reasons for Null Values [Sobuz Sir]
 > **Question:** List two reasons why null values might be introduced into a database. **[2 Marks]**
 
 **Answer:**
@@ -223,7 +223,7 @@ A `NULL` in SQL represents missing, unknown, or inapplicable information. Two pr
 
 ---
 
-### [Final Exam 2024, Q1[A][b]] — Relative Merits of Imperative, Functional, and Declarative Languages
+### [Final Exam 2024, Q1[A][b]] — Relative Merits of Imperative, Functional, and Declarative Languages [Sobuz Sir]
 > **Question:** Discuss the relative merits of imperative, functional, and declarative languages in the context of database programming. **[3 Marks]**
 
 **Answer:**
@@ -239,7 +239,7 @@ A `NULL` in SQL represents missing, unknown, or inapplicable information. Two pr
 
 ---
 
-### [Final Exam 2024, Q3[B][i]] — Role of DBMS in Handling Data Integrity and Security
+### [Final Exam 2024, Q3[B][i]] — Role of DBMS in Handling Data Integrity and Security [Sobuz Sir]
 > **Question:** What is the role of the DBMS in handling data integrity and security? **[2 Marks]**
 
 **Answer:**
@@ -254,7 +254,7 @@ A `NULL` in SQL represents missing, unknown, or inapplicable information. Two pr
 
 ---
 
-### [Final Exam 2024, Q3[B][ii]] — Difference Between DELETE, TRUNCATE, and DROP
+### [Final Exam 2024, Q3[B][ii]] — Difference Between DELETE, TRUNCATE, and DROP [Murad Sir & Sobuz Sir]
 > **Question:** What is the difference between DELETE, TRUNCATE, and DROP in MySQL? **[2 Marks]**
 
 **Answer:**
@@ -270,7 +270,7 @@ A `NULL` in SQL represents missing, unknown, or inapplicable information. Two pr
 
 ---
 
-### [Final Exam 2020, Q3 & Final Exam 2022, Q2[C]] — SQL vs. MySQL vs. SQL Server & CHAR vs. VARCHAR
+### [Final Exam 2020, Q3 & Final Exam 2022, Q2[C]] — SQL vs. MySQL vs. SQL Server & CHAR vs. VARCHAR [Sobuz Sir & Murad Sir]
 > **Question:** Differentiate between SQL, MySQL, and SQL Server. What is the difference between CHAR and VARCHAR? **[4 Marks]**
 
 **Answer:**

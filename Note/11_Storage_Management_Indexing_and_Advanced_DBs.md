@@ -1,4 +1,4 @@
-# Note 11: Storage Management, Indexing Structures & Advanced Database Systems
+# Note 11: Storage Management, Indexing Structures & Advanced Database Systems [Murad Sir & Sobuz Sir]
 
 > **Course:** CCE 223 — Database Systems | **Level:** 4th Semester (2-II)  
 > **Source Material:**  
@@ -8,9 +8,9 @@
 
 ---
 
-## 1. Storage Management & File Organization
+## 1. Storage Management & File Organization [Murad Sir]
 
-### 1.1 Physical Storage Hierarchy
+### 1.1 Physical Storage Hierarchy [Murad Sir]
 ```
                    ▲  Fastest / Smallest / Most Expensive / Volatile
                   ╱ ╲
@@ -26,7 +26,7 @@
 
 ---
 
-### 1.2 Layered Storage Architecture
+### 1.2 Layered Storage Architecture [Murad Sir]
 $$\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blocks} \longrightarrow \text{Records} \longrightarrow \text{Fields}$$
 
 - **Disk Page (Block):** Fixed contiguous byte allocation unit (typically 4 KB to 8 KB). Disk I/O occurs **exclusively in whole blocks**, never single bytes.
@@ -56,7 +56,7 @@ $$\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blo
 
 ---
 
-### 1.3 File Organizations Compared
+### 1.3 File Organizations Compared [Murad Sir]
 
 | File Organization | Record Placement | Search Performance | Insert Performance | Delete Performance |
 |---|---|---|---|---|
@@ -66,9 +66,9 @@ $$\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blo
 
 ---
 
-## 2. Indexing Structures
+## 2. Indexing Structures [Murad Sir]
 
-### 2.1 Indexing Classifications
+### 2.1 Indexing Classifications [Murad Sir]
 - **Primary (Clustering) Index:** An index whose search key specifies the physical sequential storage order of the underlying data file. A file can have **at most one** primary index.
 - **Secondary (Non-clustering) Index:** An index whose search key specifies an order different from the physical storage order of the file. A file can have **multiple** secondary indexes.
 - **Dense Index:** An index record appears for **every search-key value** in the file.
@@ -77,7 +77,7 @@ $$\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blo
 
 ---
 
-### 2.2 B+ Tree Index Files
+### 2.2 B+ Tree Index Files [Murad Sir]
 
 ```mermaid
 graph TD
@@ -122,7 +122,7 @@ graph TD
 
 ---
 
-### 2.3 Bitmap Indices
+### 2.3 Bitmap Indices [Murad Sir]
 - **Concept:** Designed for attributes with **low cardinality** (few distinct values, e.g., `Gender` (M, F), `Marital_Status`, `Blood_Group`).
 - **Construction:** A bit vector (array of bits) is maintained for each distinct value, where bit $i = 1$ if tuple $i$ has that value:
 
@@ -145,9 +145,9 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
 
 ---
 
-## 3. Advanced Database Systems (From Prof. Murad Bashir's Lecture)
+## 3. Advanced Database Systems [Murad Sir]
 
-### 3.1 Distributed Database Systems (DDBMS)
+### 3.1 Distributed Database Systems (DDBMS) [Murad Sir]
 - **Definition:** Data is stored across multiple geographically separated sites (e.g., Dhaka, Chattogram, Patuakhali) connected via a network, but managed so users perceive it as a single unified logical database.
 - **Data Fragmentation:**
   - *Horizontal Fragmentation:* Splitting rows across sites based on selection predicates (e.g., `Dhaka_Branch` stores rows where `city = 'Dhaka'`).
@@ -157,7 +157,7 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
 
 ---
 
-### 3.2 Parallel Database Systems
+### 3.2 Parallel Database Systems [Murad Sir]
 - **Goal:** Improve performance through parallel execution of data operations using multiple CPUs and disks.
 - **Architectures:**
   1. **Shared Memory:** All processors share common RAM and disk via a high-speed bus.
@@ -169,7 +169,7 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
 
 ---
 
-### 3.3 Data Warehousing & Data Mining
+### 3.3 Data Warehousing & Data Mining [Murad Sir]
 - **OLTP vs. OLAP:**
   - **OLTP (Online Transaction Processing):** Day-to-day operational transactions (inserts, updates), highly normalized, short queries, strict ACID.
   - **OLAP (Online Analytical Processing):** Complex multidimensional aggregation queries, historical trend analysis, denormalized star/snowflake schemas.
@@ -178,7 +178,7 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
 
 ---
 
-### 3.4 Database Application Security: SQL Injection (SQLi)
+### 3.4 Database Application Security: SQL Injection (SQLi) [Sobuz Sir]
 *(From Prof. Sobuz Sir's `ch9.pptx.pdf`)*
 
 - **Vulnerability Mechanism:** Untrusted user input dynamically concatenated directly into an SQL string:
