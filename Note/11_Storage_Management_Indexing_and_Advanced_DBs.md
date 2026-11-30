@@ -27,7 +27,10 @@
 ---
 
 ### 1.2 Layered Storage Architecture [Murad Sir]
-$$\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blocks} \longrightarrow \text{Records} \longrightarrow \text{Fields}$$
+
+$$
+\text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blocks} \longrightarrow \text{Records} \longrightarrow \text{Fields}
+$$
 
 - **Disk Page (Block):** Fixed contiguous byte allocation unit (typically 4 KB to 8 KB). Disk I/O occurs **exclusively in whole blocks**, never single bytes.
 - **Slotted-Page Architecture (for Variable-Length Records):**
@@ -140,7 +143,10 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
 - **Query Execution via CPU Bitwise Operations:**
   - Query: `WHERE Gender = 'M' AND Marital_Status = 'Single'`
   - DBMS executes CPU hardware bitwise `AND`:
-    $$[1, 0, 1, 0] \text{ AND } [1, 0, 0, 1] = [1, 0, 0, 0]$$
+
+$$
+[1, 0, 1, 0] \text{ AND } [1, 0, 0, 1] = [1, 0, 0, 0]
+$$
   - Result: Only Record 1 matches! Evaluated in a single CPU clock cycle across thousands of rows.
 
 ---

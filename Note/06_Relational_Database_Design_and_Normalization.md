@@ -32,7 +32,10 @@ BAD TABLE: Student_Course_Dept
 
 ### 1.2 Functional Dependencies (FD) [Murad Sir]
 - **Formal Definition:** Given a relation schema $R$, a functional dependency $\alpha \to \beta$ holds on $R$ if, in any legal relation instance $r(R)$, for all pairs of tuples $t_1, t_2 \in r$:
-  $$t_1[\alpha] = t_2[\alpha] \implies t_1[\beta] = t_2[\beta]$$
+
+$$
+t_1[\alpha] = t_2[\alpha] \implies t_1[\beta] = t_2[\beta]
+$$
   *(Values of attribute set $\alpha$ uniquely determine values of attribute set $\beta$).*
 - **Trivial FD:** An FD $\alpha \to \beta$ is trivial if $\beta \subseteq \alpha$ (e.g., `(ID, Name) -> ID`).
 - **Partial Dependency:** An FD $X \to Y$ is partial if some proper subset of candidate key $X$ also functionally determines $Y$.
@@ -70,7 +73,10 @@ BAD TABLE: Student_Course_Dept
 
 ### 1.5 Lossless-Join Decomposition Property [Murad Sir]
 A decomposition of schema $R$ into $R_1$ and $R_2$ is **Lossless-Join** with respect to FD set $F$ if and only if:
-$$(R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+$$
+
+$$
+(R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+
+$$
 *(The common attributes must form a superkey of at least one of the decomposed tables).*
 
 ---
@@ -123,7 +129,10 @@ flowchart TD
 ### 2.2 First Normal Form (1NF) to Second Normal Form (2NF) [Murad Sir]
 
 Consider the 1NF table:
-$$\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}}, \text{Student\_Name}, \text{Project\_Title})$$
+
+$$
+\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}}, \text{Student\_Name}, \text{Project\_Title})
+$$
 
 **Primary Key:** Composite key `(Student_ID, Project_ID)`.  
 **Functional Dependencies:**
@@ -134,16 +143,19 @@ $$\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}}, \text{Stu
 **Rule for 2NF:** A relation is in 2NF if it is in 1NF **AND** every non-prime attribute is **fully functionally dependent** on the primary key (no partial dependencies on a proper subset of a composite candidate key).
 
 **Decomposition into 2NF:** Split into 3 independent tables:
-1. `Student`($\underline{\text{Student\_ID}}$, $\text{Student\_Name}$)
-2. `Project`($\underline{\text{Project\_ID}}$, $\text{Project\_Title}$)
-3. `Student_Project`($\underline{\text{Student\_ID, Project\_ID}}$)
+1. $\text{Student}(\underline{\text{Student\_ID}}, \text{Student\_Name})$
+2. $\text{Project}(\underline{\text{Project\_ID}}, \text{Project\_Title})$
+3. $\text{Student\_Project}(\underline{\text{Student\_ID, Project\_ID}})$
 
 ---
 
 ### 2.3 Second Normal Form (2NF) to Third Normal Form (3NF) [Murad Sir]
 
 Consider the 2NF table:
-$$\text{Student\_Exam}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID}, \text{Dept\_Name}, \text{Dept\_Head})$$
+
+$$
+\text{Student\_Exam}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID}, \text{Dept\_Name}, \text{Dept\_Head})
+$$
 
 **Primary Key:** `Roll_No` (Single attribute, so no partial dependencies; table is in 2NF).  
 **Functional Dependencies:**
@@ -156,8 +168,8 @@ $$\text{Student\_Exam}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID}
 2. $Y$ is a **Prime Attribute** (a member of some candidate key).
 
 **Decomposition into 3NF:** Remove transitive dependencies into separate tables:
-1. `Student`($\underline{\text{Roll\_No}}$, $\text{Name}$, $\text{Dept\_ID}$)
-2. `Department`($\underline{\text{Dept\_ID}}$, $\text{Dept\_Name}$, $\text{Dept\_Head}$)
+1. $\text{Student}(\underline{\text{Roll\_No}}, \text{Name}, \text{Dept\_ID})$
+2. $\text{Department}(\underline{\text{Dept\_ID}}, \text{Dept\_Name}, \text{Dept\_Head})$
 
 ---
 
@@ -178,8 +190,8 @@ Consider relation `Student_Advisor(Student, Subject, Advisor)`:
 - In `Advisor -> Subject`, `Advisor` is **NOT** a superkey. **No, it violates BCNF!**
 
 **Decomposition into BCNF:**
-1. `Advisor_Subject`($\underline{\text{Advisor}}$, $\text{Subject}$)
-2. `Student_Advisor`($\underline{\text{Student, Advisor}}$)
+1. $\text{Advisor\_Subject}(\underline{\text{Advisor}}, \text{Subject})$
+2. $\text{Student\_Advisor}(\underline{\text{Student, Advisor}})$
 
 ---
 

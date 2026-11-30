@@ -110,14 +110,30 @@ flowchart TD
 ## 4. Quick-Revision Formulas & Core Theorems
 
 1. **Serializability Theorem:**
-   $$\text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G(V, E) \text{ contains NO directed cycles.}$$
+
+$$
+\text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G(V, E) \text{ contains NO directed cycles.}
+$$
+
 2. **Lossless-Join Decomposition Condition:**
-   $$\text{Decomposition of } R \text{ into } (R_1, R_2) \text{ is Lossless-Join} \iff (R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+$$
+
+$$
+\text{Decomposition of } R \text{ into } (R_1, R_2) \text{ is Lossless-Join} \iff (R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+
+$$
+
 3. **Primary Key of a Weak Entity Set:**
-   $$\text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator / Partial Key}]$$
+
+$$
+\text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator / Partial Key}]
+$$
+
 4. **Armstrong's Axioms:**
    - **Reflexivity:** $\beta \subseteq \alpha \implies \alpha \to \beta$
    - **Augmentation:** $\alpha \to \beta \implies \gamma\alpha \to \gamma\beta$
    - **Transitivity:** $\alpha \to \beta \land \beta \to \gamma \implies \alpha \to \gamma$
+
 5. **BCNF Strict Condition:**
-   $$\forall (X \to Y) \in F \text{ with } Y \not\subseteq X \implies X \text{ must be a Superkey of } R.$$
+
+$$
+\forall (X \to Y) \in F \text{ with } Y \not\subseteq X \implies X \text{ must be a Superkey of } R.
+$$

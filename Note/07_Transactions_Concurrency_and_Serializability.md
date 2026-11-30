@@ -11,7 +11,7 @@
 
 ### 1.1 The Transaction Concept [Sobuz Sir]
 - **Definition:** A transaction is a single logical unit of program execution that accesses and possibly updates various data items.
-- **The Classic Fund Transfer Transaction ($T_1$ transferring $50 from Account $A$ to Account $B$):**
+- **The Classic Fund Transfer Transaction ($T_1$ transferring \$50 from Account $A$ to Account $B$):**
   ```sql
   read(A);
   A := A - 50;
@@ -46,11 +46,15 @@ graph TD
 2. **Consistency (Preservation of Invariants):**
    - Execution of a transaction in isolation preserves database consistency.
    - *Invariant Example:* Total balance across accounts must remain constant:
-     $$\text{Balance}(A) + \text{Balance}(B) = \text{Invariant}$$
-     Before: $\$1000 + \$2000 = \$3000$. After: $\$950 + \$2050 = \$3000$.
+
+$$
+\text{Balance}(A) + \text{Balance}(B) = \text{Invariant}
+$$
+
+     Before: \$1000 + \$2000 = \$3000. After: \$950 + \$2050 = \$3000.
 3. **Isolation (Independent Concurrency):**
    - Even if multiple transactions execute concurrently, the system guarantees that for every pair of transactions $T_i, T_j$, it appears to $T_i$ that $T_j$ either finished before $T_i$ began, or started after $T_i$ finished.
-   - Intermediate uncommitted states (where $\$50$ is deducted from $A$ but not yet credited to $B$) must be completely invisible to concurrent transactions.
+   - Intermediate uncommitted states (where \$50 is deducted from $A$ but not yet credited to $B$) must be completely invisible to concurrent transactions.
 4. **Durability (Survivability):**
    - After a transaction completes successfully and commits, the changes it has made to the database persist permanently in non-volatile storage, even if the system crashes immediately thereafter.
    - Handled via **Write-Ahead Logging (WAL)** and database checkpoints.
@@ -97,7 +101,10 @@ stateDiagram-v2
    - Vertices $V$: All transactions participating in the schedule.
    - Directed Edge $T_i \longrightarrow T_j$: Drawn if an operation of $T_i$ precedes and conflicts with an operation of $T_j$.
 4. **The Serializability Theorem:**
-   $$\text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G \text{ is ACYCLIC (contains NO directed cycles)}$$
+
+$$
+\text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G \text{ is ACYCLIC (contains NO directed cycles)}
+$$
    - If acyclic, topological sorting of $G$ produces an equivalent serial execution order.
 
 ---
@@ -139,7 +146,10 @@ Let us trace conflicting operations on shared data items $A, B, C$:
    - No cross-transaction conflicts on $B$.
 
 **Precedence Graph for (a):**
-$$V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_1 \longrightarrow T_3 \}$$
+
+$$
+V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_1 \longrightarrow T_3 \}
+$$
 - **Cycle Detection:** The graph contains **NO cycles**.
 - **Conclusion for Schedule (a):**
   - It is **Conflict Serializable**.
@@ -160,7 +170,10 @@ Let us trace conflicting operations:
    - Also $W_2(B)$ before $W_3(B) \implies$ Edge $T_2 \longrightarrow T_3$.
 
 **Precedence Graph for (b):**
-$$V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrightarrow T_3, \; T_2 \longrightarrow T_3 \}$$
+
+$$
+V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrightarrow T_3, \; T_2 \longrightarrow T_3 \}
+$$
 - **Cycle Detection:** Edges form a strict DAG ($T_2 \to T_1 \to T_3$). There are **NO cycles**.
 - **Conclusion for Schedule (b):**
   - It is **Conflict Serializable**.
@@ -205,7 +218,7 @@ $$V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrig
 **Answer:**
 
 #### a. Schedule Demonstrating Lost Update:
-Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ by $\$10$ and $\$20$:
+Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ by \$10 and \$20:
 
 | Time | Transaction $T_1$ | Transaction $T_2$ | Balance $X$ in DB |
 |---|---|---|---|
@@ -216,7 +229,7 @@ Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ b
 | $t_5$ | $W_1(X := 110)$ | | **110** |
 | $t_6$ | **Commit** | | **110** |
 
-*Anomaly:* $T_2$'s deposit of $\$20$ is completely lost! Final balance should be $\$130$, but is $\$110$.
+*Anomaly:* $T_2$'s deposit of \$20 is completely lost! Final balance should be \$130, but is \$110.
 
 #### b. Why Possible in `READ COMMITTED`:
 - Under `READ COMMITTED`, a transaction acquires a shared read lock on $X$, reads it, and **immediately releases the lock**.

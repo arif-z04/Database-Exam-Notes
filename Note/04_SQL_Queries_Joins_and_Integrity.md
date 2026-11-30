@@ -67,7 +67,10 @@ graph LR
 *(Final Exam 2022 Q1[D] & Final Exam 2024 Q2[B] — 4 Marks)*
 
 Consider the foreign key constraint:
-$$\text{advisor}(s\_ID, i\_ID) \quad \text{FOREIGN KEY } (i\_ID) \text{ REFERENCES } \text{instructor}(ID)$$
+
+$$
+\text{advisor}(s\_ID, i\_ID) \quad \text{FOREIGN KEY } (i\_ID) \text{ REFERENCES } \text{instructor}(ID)
+$$
 
 1. **Insert Violations (Referencing Child Table):**
    - *Example:* Attempting to execute:
@@ -103,7 +106,7 @@ $$\text{advisor}(s\_ID, i\_ID) \quad \text{FOREIGN KEY } (i\_ID) \text{ REFERENC
 
 **Answers:**
 
-#### a.) Find the ID, name, and city of residence of each employee who works for "First Bank Corporation" and earns more than $10,000.
+#### a.) Find the ID, name, and city of residence of each employee who works for "First Bank Corporation" and earns more than \$10,000.
 ```sql
 SELECT e.ID, e.person_name, e.city
 FROM employee e

@@ -70,7 +70,10 @@ classDiagram
 ### 1.4 Relationships, Mapping Cardinalities & Participation [Murad Sir]
 
 1. **Relationship Set:** A mathematical relation among $n \ge 2$ entities:
-   $$R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}$$
+
+$$
+R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}
+$$
 2. **Degree of Relationship:**
    - **Unary (Recursive):** An entity set related to itself (e.g., `Employee` *manages* `Employee`).
    - **Binary (Degree 2):** Two entity sets related (e.g., `Student` *enrolls in* `Course`).
@@ -115,7 +118,10 @@ flowchart LR
 3. **Identifying Relationship:** The relationship linking the weak entity set to its owner entity set (represented by a **Double Diamond**).
 4. **Discriminator (Partial Key):** The attribute subset of a weak entity set that distinguishes among all entities that depend on the same owner entity. Represented by a **Dashed Underline**.
 5. **Primary Key Formulation:**
-   $$\text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator}]$$
+
+$$
+\text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator}]
+$$
 6. **Case Study (Loan–Payment System):**
    - **Strong Entity:** `Loan` with primary key `loan_number`.
    - **Weak Entity:** `Payment` with discriminator `payment_number`.
@@ -189,7 +195,10 @@ Consider a real-world **University Student Database** entity `Student`:
 **Answer:**
 1. **Relationship:** An association among two or more distinct entities. For instance, student *Rahim* is associated with course *CCE 223* via an enrollment relationship.
 2. **Relationship Set:** A set of relationships of the same type. Formally:
-   $$R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}$$
+
+$$
+R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}
+$$
 3. **Total vs. Partial Participation:**
 
 ```
@@ -230,7 +239,7 @@ An **entity** is a real-world object, person, place, event, or concept that is d
 | **Existence Dependency** | Independent existence; does not depend on other entities. | Existence-dependent on an Owner / Identifying strong entity set. |
 | **Diagram Notation** | Represented by a **Single Rectangle**. | Represented by a **Double Rectangle**. |
 | **Relationship** | Connects via normal relationship (Single Diamond). | Connects to owner via Identifying Relationship (**Double Diamond**). |
-| **Primary Key Composition** | Simple or composite key of its own. | $[\text{Owner Primary Key}] + [\text{Discriminator}]$. |
+| **Primary Key Composition** | Simple or composite key of its own. | $[\text{Owner Primary Key}] \cup [\text{Discriminator}]$ |
 
 ```
                Strong Entity                         Weak Entity

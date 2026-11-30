@@ -14,7 +14,10 @@
 - **Domain ($D$):** A set of atomic, indivisible values.
 - **Relation Schema ($R$):** Denoted by $R(A_1, A_2, \dots, A_n)$, where $R$ is the relation name and $A_1, \dots, A_n$ is the list of attributes.
 - **Relation Instance ($r(R)$):** A relation $r$ over schema $R$ is a finite subset of the Cartesian product of the domains of its attributes:
-  $$r(R) \subseteq \text{dom}(A_1) \times \text{dom}(A_2) \times \dots \times \text{dom}(A_n)$$
+
+$$
+r(R) \subseteq \text{dom}(A_1) \times \text{dom}(A_2) \times \dots \times \text{dom}(A_n)
+$$
 - **Tuple ($t$):** An ordered list of $n$ values $t = \langle v_1, v_2, \dots, v_n \rangle$, where each $v_i \in \text{dom}(A_i)$.
 
 ---
@@ -67,9 +70,17 @@ graph TD
 
 #### Fundamental Operators:
 1. **Select ($\sigma_p(r)$):** Selects tuples that satisfy predicate $p$.
-   $$\sigma_{\text{salary} > 50000}(\text{instructor})$$
+
+$$
+\sigma_{\text{salary} > 50000}(\text{instructor})
+$$
+
 2. **Project ($\Pi_{A_1, \dots, A_k}(r)$):** Selects specified columns, removing duplicate tuples.
-   $$\Pi_{\text{ID, name}}(\text{instructor})$$
+
+$$
+\Pi_{\text{ID, name}}(\text{instructor})
+$$
+
 3. **Union ($r \cup s$):** Combines tuples from two union-compatible relations (same arity and compatible domains).
 4. **Set Difference ($r - s$):** Returns tuples that are in $r$ but **not** in $s$.
 5. **Cartesian Product ($r \times s$):** Combines every tuple of $r$ with every tuple of $s$.
@@ -78,7 +89,10 @@ graph TD
 #### Additional / Derived Operators:
 1. **Set Intersection ($r \cap s$):** Evaluated as $r - (r - s)$.
 2. **Natural Join ($r \bowtie s$):** Projects distinct attributes after performing an equality selection on all common attribute names:
-   $$r \bowtie s = \Pi_{R \cup S}(\sigma_{r.A_1 = s.A_1 \land \dots \land r.A_n = s.A_n}(r \times s))$$
+
+$$
+r \bowtie s = \Pi_{R \cup S}(\sigma_{r.A_1 = s.A_1 \land \dots \land r.A_n = s.A_n}(r \times s))
+$$
 3. **Assignment ($\leftarrow$):** Stores temporary intermediate relations to make complex queries readable.
 
 ---
@@ -105,22 +119,39 @@ graph TD
 **Answers:**
 
 #### a. Find the ID and name of each student who has a total credit value greater than 100.
-$$\Pi_{\text{ID, name}}(\sigma_{\text{tot\_cred} > 100}(\text{student}))$$
+
+$$
+\Pi_{\text{ID, name}}(\sigma_{\text{tot\_cred} > 100}(\text{student}))
+$$
 
 #### b. Find the ID and name of each instructor who teaches at least one course in the "Biology" department.
-$$\Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{course.dept\_name} = \text{'Biology'}}(\text{instructor} \bowtie \text{teaches} \bowtie \text{course}))$$
+
+$$
+\Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{course.dept\_name} = \text{'Biology'}}(\text{instructor} \bowtie \text{teaches} \bowtie \text{course}))
+$$
 
 #### c. Find the ID and title of each course that has been taught in a room numbered "100".
-$$\Pi_{\text{course.course\_id, course.title}}(\sigma_{\text{room\_number} = \text{'100'}}(\text{course} \bowtie \text{section}))$$
+
+$$
+\Pi_{\text{course.course\_id, course.title}}(\sigma_{\text{room\_number} = \text{'100'}}(\text{course} \bowtie \text{section}))
+$$
 
 #### d. Find the ID and name of each student who has taken a course from the instructor with ID '10101'.
-$$\Pi_{\text{student.ID, student.name}}(\sigma_{\text{teaches.ID} = \text{'10101'}}(\text{student} \bowtie \text{takes} \bowtie \text{teaches}))$$
+
+$$
+\Pi_{\text{student.ID, student.name}}(\sigma_{\text{teaches.ID} = \text{'10101'}}(\text{student} \bowtie \text{takes} \bowtie \text{teaches}))
+$$
 
 #### e. Find the ID and name of each instructor who has not taught any course in the semester 'Fall'.
 - *Technique:* Set Difference (All instructors minus instructors who taught in 'Fall'):
-$$\text{All\_Instructors} \leftarrow \Pi_{\text{ID, name}}(\text{instructor})$$
-$$\text{Fall\_Instructors} \leftarrow \Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{semester} = \text{'Fall'}}(\text{instructor} \bowtie \text{teaches}))$$
-$$\text{Result} = \text{All\_Instructors} - \text{Fall\_Instructors}$$
+
+$$
+\begin{aligned}
+\text{All\_Instructors} &\leftarrow \Pi_{\text{ID, name}}(\text{instructor}) \\
+\text{Fall\_Instructors} &\leftarrow \Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{semester} = \text{'Fall'}}(\text{instructor} \bowtie \text{teaches})) \\
+\text{Result} &= \text{All\_Instructors} - \text{Fall\_Instructors}
+\end{aligned}
+$$
 
 ---
 
@@ -130,21 +161,38 @@ $$\text{Result} = \text{All\_Instructors} - \text{Fall\_Instructors}$$
 **Answers:**
 
 #### a. Find the ID and name of each instructor in the Physics department.
-$$\Pi_{\text{ID, name}}(\sigma_{\text{dept\_name} = \text{'Physics'}}(\text{instructor}))$$
+
+$$
+\Pi_{\text{ID, name}}(\sigma_{\text{dept\_name} = \text{'Physics'}}(\text{instructor}))
+$$
 
 #### b. Find the ID and name of each instructor in a department located in the building "Watson".
-$$\Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{department.building} = \text{'Watson'}}(\text{instructor} \bowtie \text{department}))$$
+
+$$
+\Pi_{\text{instructor.ID, instructor.name}}(\sigma_{\text{department.building} = \text{'Watson'}}(\text{instructor} \bowtie \text{department}))
+$$
 
 #### c. Find the ID and name of each student who has taken at least one course in the "Comp. Sci." department.
-$$\Pi_{\text{student.ID, student.name}}(\sigma_{\text{course.dept\_name} = \text{'Comp. Sci.'}}(\text{student} \bowtie \text{takes} \bowtie \text{course}))$$
+
+$$
+\Pi_{\text{student.ID, student.name}}(\sigma_{\text{course.dept\_name} = \text{'Comp. Sci.'}}(\text{student} \bowtie \text{takes} \bowtie \text{course}))
+$$
 
 #### d. Find the ID and name of each student who has taken at least one course section in the year 2018.
-$$\Pi_{\text{student.ID, student.name}}(\sigma_{\text{year} = 2018}(\text{student} \bowtie \text{takes}))$$
+
+$$
+\Pi_{\text{student.ID, student.name}}(\sigma_{\text{year} = 2018}(\text{student} \bowtie \text{takes}))
+$$
 
 #### e. Find the ID and name of each student who has not taken any course section in the year 2018.
-$$\text{All\_Students} \leftarrow \Pi_{\text{ID, name}}(\text{student})$$
-$$\text{Students\_2018} \leftarrow \Pi_{\text{student.ID, student.name}}(\sigma_{\text{year} = 2018}(\text{student} \bowtie \text{takes}))$$
-$$\text{Result} = \text{All\_Students} - \text{Students\_2018}$$
+
+$$
+\begin{aligned}
+\text{All\_Students} &\leftarrow \Pi_{\text{ID, name}}(\text{student}) \\
+\text{Students\_2018} &\leftarrow \Pi_{\text{student.ID, student.name}}(\sigma_{\text{year} = 2018}(\text{student} \bowtie \text{takes})) \\
+\text{Result} &= \text{All\_Students} - \text{Students\_2018}
+\end{aligned}
+$$
 
 ---
 
@@ -159,21 +207,37 @@ $$\text{Result} = \text{All\_Students} - \text{Students\_2018}$$
 **Answers:**
 
 #### i) Find the names, street address, and cities of all employees who work for Rupali Bank and earn more than 50,000 taka per month.
-$$\Pi_{\text{employee.e\_name, employee.street, employee.city}}(\sigma_{\text{c\_name} = \text{'Rupali Bank'} \;\land\; \text{salary} > 50000}(\text{employee} \bowtie \text{works}))$$
+
+$$
+\Pi_{\text{employee.e\_name, employee.street, employee.city}}(\sigma_{\text{c\_name} = \text{'Rupali Bank'} \;\land\; \text{salary} > 50000}(\text{employee} \bowtie \text{works}))
+$$
 
 #### ii) Find the names of all employees in this database who live in the same city as the company for which they work.
-$$\Pi_{\text{employee.e\_name}}(\sigma_{\text{employee.city} = \text{company.city}}(\text{employee} \bowtie \text{works} \bowtie \text{company}))$$
+
+$$
+\Pi_{\text{employee.e\_name}}(\sigma_{\text{employee.city} = \text{company.city}}(\text{employee} \bowtie \text{works} \bowtie \text{company}))
+$$
 
 #### iii) Find the names of all employees who live in the same city and on the same street as do their managers.
 - *Technique:* Join `employee` with `manages`, then self-join with `employee` renamed as `manager`:
-$$\text{EmpMgr} \leftarrow \text{employee} \bowtie \text{manages}$$
-$$\text{MgrInfo} \leftarrow \rho_{\text{mgr}(\text{m\_name, m\_street, m\_city})}(\Pi_{\text{e\_name, street, city}}(\text{employee}))$$
-$$\text{Result} = \Pi_{\text{EmpMgr.e\_name}}(\sigma_{\text{EmpMgr.city} = \text{mgr.m\_city} \;\land\; \text{EmpMgr.street} = \text{mgr.m\_street}}(\text{EmpMgr} \bowtie_{\text{EmpMgr.m\_name} = \text{mgr.m\_name}} \text{MgrInfo}))$$
+
+$$
+\begin{aligned}
+\text{EmpMgr} &\leftarrow \text{employee} \bowtie \text{manages} \\
+\text{MgrInfo} &\leftarrow \rho_{\text{mgr}(\text{m\_name, m\_street, m\_city})}(\Pi_{\text{e\_name, street, city}}(\text{employee})) \\
+\text{Result} &= \Pi_{\text{EmpMgr.e\_name}}(\sigma_{\text{EmpMgr.city} = \text{mgr.m\_city} \;\land\; \text{EmpMgr.street} = \text{mgr.m\_street}}(\text{EmpMgr} \bowtie_{\text{EmpMgr.m\_name} = \text{mgr.m\_name}} \text{MgrInfo}))
+\end{aligned}
+$$
 
 #### iv) Find the names of all employees in this database who do not work for the First Bank Corporation.
-$$\text{All\_Employees} \leftarrow \Pi_{\text{e\_name}}(\text{employee})$$
-$$\text{First\_Bank\_Employees} \leftarrow \Pi_{\text{e\_name}}(\sigma_{\text{c\_name} = \text{'First Bank Corporation'}}(\text{works}))$$
-$$\text{Result} = \text{All\_Employees} - \text{First\_Bank\_Employees}$$
+
+$$
+\begin{aligned}
+\text{All\_Employees} &\leftarrow \Pi_{\text{e\_name}}(\text{employee}) \\
+\text{First\_Bank\_Employees} &\leftarrow \Pi_{\text{e\_name}}(\sigma_{\text{c\_name} = \text{'First Bank Corporation'}}(\text{works})) \\
+\text{Result} &= \text{All\_Employees} - \text{First\_Bank\_Employees}
+\end{aligned}
+$$
 
 ---
 

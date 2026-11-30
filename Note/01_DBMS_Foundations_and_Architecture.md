@@ -202,7 +202,7 @@ Tuple 3 ──>│    e3    │  Mukesh  │  Clerk   │  20000   │
 3. **Tuples (Rows):** The individual records: $\langle \text{e1, Rahul, Clerk, 20000} \rangle$, $\langle \text{e2, Kapil, Manager, 80000} \rangle$, $\langle \text{e3, Mukesh, Clerk, 20000} \rangle$.
 4. **Degree:** The total number of columns: $\text{Degree} = 4$.
 5. **Cardinality:** The total number of rows: $\text{Cardinality} = 3$.
-6. **Domain:** The allowable set of values for each attribute (e.g., $\text{Domain}(Salary) = \text{Positive Integer} \ge 0$).
+6. **Domain:** The allowable set of values for each attribute (e.g., $\text{Domain}(\text{Salary}) = \{ x \in \mathbb{Z} \mid x \ge 0 \}$).
 7. **Properties of Relations Illustrated:**
    - *Atomic Values:* Every cell contains exactly one indivisible scalar value.
    - *Tuple Uniqueness:* Every row is uniquely distinguishable (by `EMP_ID`).
