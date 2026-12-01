@@ -33,6 +33,40 @@
 | **Security & Authorization** | Coarse-grained OS file permissions (read/write on entire file); cannot restrict specific columns/rows. | Fine-grained discretionary/mandatory access control (`GRANT`/`REVOKE`, Views, Row-level security). |
 
 ---
+## **Difference Between Traditional File Processing System and DBMS**
+
+| Feature               | Traditional File Processing System               | DBMS                                                    |
+| --------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| **Data Storage**      | Data is stored in separate files.                | Data is stored in an organized database.                |
+| **Data Redundancy**   | Same data may be stored multiple times.          | Reduces duplicate data.                                 |
+| **Data Consistency**  | Difficult to keep data updated everywhere.       | Keeps data consistent and updated.                      |
+| **Data Access**       | Requires separate programs to find data.         | Uses SQL to easily access data.                         |
+| **Data Isolation**    | Data is scattered across different files.        | Data is organized in one database.                      |
+| **Data Integrity**    | Rules are managed by application programs.       | DBMS automatically enforces rules.                      |
+| **Atomicity**         | A failed operation may leave incomplete changes. | A transaction either completes fully or is rolled back. |
+| **Concurrent Access** | Multiple users may cause data conflicts.         | Safely manages multiple users accessing data.           |
+| **Security**          | Basic file-level security.                       | Provides user, table, row, and column-level security.   |
+
+### **Easy Example**
+
+Imagine a university managing student information.
+
+- **Traditional File System:** Student information is stored in separate files for the library, examination, and accounts departments. If a student changes their address, every file must be updated separately.
+- **DBMS:** Student information is stored in an organized database. Different departments can access the same student information without maintaining separate copies.
+
+### **The Main Differences**
+
+| Traditional File System   | DBMS                      |
+| ------------------------- | ------------------------- |
+| Separate files            | Organized database        |
+| More duplication          | Less duplication          |
+| Difficult to update       | Easy to update            |
+| Custom programs           | SQL queries               |
+| Less security             | Better security           |
+| No automatic transactions | ACID transactions         |
+| Poor multi-user control   | Better multi-user control |
+
+
 
 ### 1.3 The ANSI/SPARC Three-Schema Architecture & Data Independence [Sobuz Sir]
 
