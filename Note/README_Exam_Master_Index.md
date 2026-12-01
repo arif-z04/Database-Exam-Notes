@@ -111,21 +111,21 @@ flowchart TD
 
 1. **Serializability Theorem:**
 
-$$
+```math
 \text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G(V, E) \text{ contains NO directed cycles.}
-$$
+```
 
 2. **Lossless-Join Decomposition Condition:**
 
-$$
+```math
 \text{Decomposition of } R \text{ into } (R_1, R_2) \text{ is Lossless-Join} \iff (R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+
-$$
+```
 
 3. **Primary Key of a Weak Entity Set:**
 
-$$
+```math
 \text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator / Partial Key}]
-$$
+```
 
 4. **Armstrong's Axioms:**
    - **Reflexivity:** $\beta \subseteq \alpha \implies \alpha \to \beta$
@@ -134,6 +134,6 @@ $$
 
 5. **BCNF Strict Condition:**
 
-$$
+```math
 \forall (X \to Y) \in F \text{ with } Y \not\subseteq X \implies X \text{ must be a Superkey of } R.
-$$
+```

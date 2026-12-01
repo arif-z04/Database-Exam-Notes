@@ -61,7 +61,7 @@ classDiagram
    - **Multi-Valued:** May have a set or collection of values for the same entity instance. Represented in ER diagrams by a **Double Oval**. *Example:* `Phone_Number` (a person can have home, work, mobile numbers), `College_Degree` (B.Sc., M.Sc.).
 3. **Stored vs. Derived Attributes:**
    - **Stored:** Base attributes whose values are physically stored and persisted in the database. *Example:* `Date_of_Birth`.
-   - **Derived:** Attributes whose values are not stored physically, but dynamically computed from stored attributes or system state. Represented in ER diagrams by a **Dashed Oval**. *Example:* `Age` is derived via $\text{Current\_Date} - \text{Date\_of\_Birth}$; `Total_Score` derived from sum of exam marks.
+   - **Derived:** Attributes whose values are not stored physically, but dynamically computed from stored attributes or system state. Represented in ER diagrams by a **Dashed Oval**. *Example:* `Age` is derived via $`\text{Current\_Date} - \text{Date\_of\_Birth}`$; `Total_Score` derived from sum of exam marks.
 4. **Key Attributes:**
    - Attributes whose values are distinct for each individual entity in an entity set, uniquely identifying it. Represented by **Underlined Text**. *Example:* `Student_ID`, `National_ID`.
 
@@ -71,9 +71,9 @@ classDiagram
 
 1. **Relationship Set:** A mathematical relation among $n \ge 2$ entities:
 
-$$
+```math
 R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}
-$$
+```
 2. **Degree of Relationship:**
    - **Unary (Recursive):** An entity set related to itself (e.g., `Employee` *manages* `Employee`).
    - **Binary (Degree 2):** Two entity sets related (e.g., `Student` *enrolls in* `Course`).
@@ -119,9 +119,9 @@ flowchart LR
 4. **Discriminator (Partial Key):** The attribute subset of a weak entity set that distinguishes among all entities that depend on the same owner entity. Represented by a **Dashed Underline**.
 5. **Primary Key Formulation:**
 
-$$
+```math
 \text{Primary Key of Weak Entity} = [\text{Primary Key of Owner Entity}] \cup [\text{Discriminator}]
-$$
+```
 6. **Case Study (Loan–Payment System):**
    - **Strong Entity:** `Loan` with primary key `loan_number`.
    - **Weak Entity:** `Payment` with discriminator `payment_number`.
@@ -182,7 +182,7 @@ Consider a real-world **University Student Database** entity `Student`:
    - *Example:* `Date_of_Birth = '2004-05-15'`.
 6. **Derived Attribute (Represented by Dashed Oval):**
    - *Definition:* Computed dynamically from other stored attributes; not stored physically.
-   - *Example:* `Age` computed as $\text{Floor}((\text{CURRENT\_DATE} - \text{DOB}) / 365.25)$.
+   - *Example:* `Age` computed as $`\text{Floor}((\text{CURRENT\_DATE} - \text{DOB}) / 365.25)`$.
 7. **Key Attribute (Represented by Underline):**
    - *Definition:* Uniquely identifies each student entity in the entity set.
    - *Example:* `Student_ID = '2302027'`.
@@ -196,9 +196,9 @@ Consider a real-world **University Student Database** entity `Student`:
 1. **Relationship:** An association among two or more distinct entities. For instance, student *Rahim* is associated with course *CCE 223* via an enrollment relationship.
 2. **Relationship Set:** A set of relationships of the same type. Formally:
 
-$$
+```math
 R \subseteq \{ (e_1, e_2, \dots, e_n) \mid e_1 \in E_1, e_2 \in E_2, \dots, e_n \in E_n \}
-$$
+```
 3. **Total vs. Partial Participation:**
 
 ```
@@ -229,7 +229,7 @@ Total Participation (Double Line)         Partial Participation (Single Line)
 #### a) Entity Definition & Examples:
 An **entity** is a real-world object, person, place, event, or concept that is distinguishable from all other objects and about which data is captured.
 - *Example 1:* A specific student entity: $\text{Student}(\text{ID: '2302027'}, \text{Name: 'Tanvir'}, \text{Dept: 'CCE'})$.
-- *Example 2:* A specific course entity: $\text{Course}(\text{Course\_ID: 'CCE 223'}, \text{Title: 'Database Systems'}, \text{Credits: 3})$.
+- *Example 2:* A specific course entity: $`\text{Course}(\text{Course\_ID: 'CCE 223'}, \text{Title: 'Database Systems'}, \text{Credits: 3})`$.
 
 #### b) Strong Entity vs. Weak Entity:
 

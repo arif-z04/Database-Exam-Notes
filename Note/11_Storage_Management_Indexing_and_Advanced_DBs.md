@@ -28,9 +28,9 @@
 
 ### 1.2 Layered Storage Architecture [Murad Sir]
 
-$$
+```math
 \text{Database} \longrightarrow \text{Files} \longrightarrow \text{Pages / Blocks} \longrightarrow \text{Records} \longrightarrow \text{Fields}
-$$
+```
 
 - **Disk Page (Block):** Fixed contiguous byte allocation unit (typically 4 KB to 8 KB). Disk I/O occurs **exclusively in whole blocks**, never single bytes.
 - **Slotted-Page Architecture (for Variable-Length Records):**
@@ -115,7 +115,7 @@ graph TD
 
 1. **Architecture:**
    - Balanced search tree; every path from root to leaf has the exact same height $h \le \lceil \log_{\lceil n/2 \rceil}(K) \rceil$.
-   - **Internal Nodes:** Contain search keys $K_1 < K_2 < \dots < K_{n-1}$ and child pointers $P_1, \dots, P_n$. They contain **no data record pointers**, allowing massive fan-out ($n \approx 100 \text{ to } 500$).
+   - **Internal Nodes:** Contain search keys $`K_1 < K_2 < \dots < K_{n-1}`$ and child pointers $`P_1, \dots, P_n`$. They contain **no data record pointers**, allowing massive fan-out ($n \approx 100 \text{ to } 500$).
    - **Leaf Nodes:** Contain search keys and actual data record pointers (or bucket pointers).
    - **Leaf Sibling Links:** All leaf nodes are linked sequentially via pointers (`next_leaf`), enabling ultra-fast $O(1)$ sequential range scans (`WHERE salary BETWEEN 30000 AND 60000`) without traversing back up the tree.
 2. **Why B+ Trees Outperform B-Trees for Databases:**
@@ -144,9 +144,9 @@ Bitmap for Marital_Status = 'Single': [ 1, 0, 0, 1 ]
   - Query: `WHERE Gender = 'M' AND Marital_Status = 'Single'`
   - DBMS executes CPU hardware bitwise `AND`:
 
-$$
+```math
 [1, 0, 1, 0] \text{ AND } [1, 0, 0, 1] = [1, 0, 0, 0]
-$$
+```
   - Result: Only Record 1 matches! Evaluated in a single CPU clock cycle across thousands of rows.
 
 ---
@@ -170,7 +170,7 @@ $$
   2. **Shared Disk:** Each processor has private RAM, but all share common disk storage (SAN/NAS).
   3. **Shared Nothing (MPP):** Each node possesses private CPU, private RAM, and private disk. Scales to thousands of nodes.
 - **Performance Metrics:**
-  - **Speedup:** More processors running a fixed job in less time ($T_1 / T_N = N$).
+  - **Speedup:** More processors running a fixed job in less time ($`T_1 / T_N = N`$).
   - **Scaleup:** More processors running proportionally larger jobs in the same time.
 
 ---

@@ -39,9 +39,9 @@ sequenceDiagram
 
 - **Core Scheme:** Passwords must **never** be stored in plaintext. The database stores only a one-way cryptographic hash combined with a per-user random salt:
 
-$$
+```math
 \text{Stored\_Hash} = \text{HashFunction}(\text{Plaintext\_Password} \,\|\, \text{Salt})
-$$
+```
 - **Verification on Login:** When the user supplies a candidate password, the system retrieves their salt, hashes the candidate password with the salt, and compares the resulting hash with the stored hash. If they match, access is granted.
 
 ---

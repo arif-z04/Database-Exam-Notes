@@ -11,7 +11,7 @@
 
 ### 1.1 The Transaction Concept [Sobuz Sir]
 - **Definition:** A transaction is a single logical unit of program execution that accesses and possibly updates various data items.
-- **The Classic Fund Transfer Transaction ($T_1$ transferring \$50 from Account $A$ to Account $B$):**
+- **The Classic Fund Transfer Transaction ($T_1$ transferring <span>$</span>50 from Account $A$ to Account $B$):**
   ```sql
   read(A);
   A := A - 50;
@@ -47,14 +47,14 @@ graph TD
    - Execution of a transaction in isolation preserves database consistency.
    - *Invariant Example:* Total balance across accounts must remain constant:
 
-$$
+```math
 \text{Balance}(A) + \text{Balance}(B) = \text{Invariant}
-$$
+```
 
-     Before: \$1000 + \$2000 = \$3000. After: \$950 + \$2050 = \$3000.
+   - Before: \$1000 + \$2000 = \$3000. After: \$950 + \$2050 = \$3000.
 3. **Isolation (Independent Concurrency):**
-   - Even if multiple transactions execute concurrently, the system guarantees that for every pair of transactions $T_i, T_j$, it appears to $T_i$ that $T_j$ either finished before $T_i$ began, or started after $T_i$ finished.
-   - Intermediate uncommitted states (where \$50 is deducted from $A$ but not yet credited to $B$) must be completely invisible to concurrent transactions.
+   - Even if multiple transactions execute concurrently, the system guarantees that for every pair of transactions $`T_i, T_j`$, it appears to $T_i$ that $T_j$ either finished before $T_i$ began, or started after $T_i$ finished.
+   - Intermediate uncommitted states (where <span>$</span>50 is deducted from $A$ but not yet credited to $B$) must be completely invisible to concurrent transactions.
 4. **Durability (Survivability):**
    - After a transaction completes successfully and commits, the changes it has made to the database persist permanently in non-volatile storage, even if the system crashes immediately thereafter.
    - Handled via **Write-Ahead Logging (WAL)** and database checkpoints.
@@ -99,12 +99,12 @@ stateDiagram-v2
 2. **Conflict Serializability:** A schedule $S$ is conflict serializable if it is conflict equivalent to a serial schedule (can be transformed via swapping non-conflicting adjacent operations).
 3. **Precedence / Serialization Graph ($G = (V, E)$):**
    - Vertices $V$: All transactions participating in the schedule.
-   - Directed Edge $T_i \longrightarrow T_j$: Drawn if an operation of $T_i$ precedes and conflicts with an operation of $T_j$.
+   - Directed Edge $`T_i \longrightarrow T_j`$: Drawn if an operation of $T_i$ precedes and conflicts with an operation of $T_j$.
 4. **The Serializability Theorem:**
 
-$$
+```math
 \text{Schedule } S \text{ is Conflict Serializable} \iff \text{Precedence Graph } G \text{ is ACYCLIC (contains NO directed cycles)}
-$$
+```
    - If acyclic, topological sorting of $G$ produces an equivalent serial execution order.
 
 ---
@@ -136,24 +136,24 @@ Let us trace conflicting operations on shared data items $A, B, C$:
 1. **On Item $A$:**
    - $T_1$ performs $W(A)$.
    - Later, $T_3$ performs $R(A)$.
-   - Conflicting pair: $W_1(A)$ before $R_3(A) \implies$ **Edge $T_1 \longrightarrow T_3$**.
+   - Conflicting pair: $W_1(A)$ before $R_3(A) \implies$ **Edge $`T_1 \longrightarrow T_3`$**.
 2. **On Item $C$:**
    - $T_1$ performs $R(C)$.
    - Later, $T_3$ performs $W(C)$.
-   - Conflicting pair: $R_1(C)$ before $W_3(C) \implies$ **Edge $T_1 \longrightarrow T_3$**.
+   - Conflicting pair: $R_1(C)$ before $W_3(C) \implies$ **Edge $`T_1 \longrightarrow T_3`$**.
 3. **On Item $B$:**
    - $T_2$ performs $R(B)$ then $W(B)$. Neither $T_1$ nor $T_3$ touches $B$.
    - No cross-transaction conflicts on $B$.
 
 **Precedence Graph for (a):**
 
-$$
+```math
 V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_1 \longrightarrow T_3 \}
-$$
+```
 - **Cycle Detection:** The graph contains **NO cycles**.
 - **Conclusion for Schedule (a):**
   - It is **Conflict Serializable**.
-  - Equivalent serial ordering: $\langle T_1, T_2, T_3 \rangle$ or $\langle T_2, T_1, T_3 \rangle$.
+  - Equivalent serial ordering: $`\langle T_1, T_2, T_3 \rangle`$ or $`\langle T_2, T_1, T_3 \rangle`$.
   - Since every conflict serializable schedule is also view serializable, it is **Both Serializable and Conflict Serializable**.
 
 ---
@@ -162,22 +162,22 @@ $$
 Let us trace conflicting operations:
 1. **On Item $A$:**
    - $T_3$ performs $R_3(A)$ then $W_3(A)$.
-   - $T_2$ performs $R_2(A)$ before $W_3(A) \implies$ Conflicting pair $R_2(A)$ before $W_3(A) \implies$ **Edge $T_2 \longrightarrow T_3$**.
+   - $T_2$ performs $R_2(A)$ before $W_3(A) \implies$ Conflicting pair $R_2(A)$ before $W_3(A) \implies$ **Edge $`T_2 \longrightarrow T_3`$**.
 2. **On Item $B$:**
    - $T_2$ performs $R_2(B)$ and $W_2(B)$.
-   - $T_1$ performs $R_1(B)$ after $W_2(B) \implies$ Conflicting pair $W_2(B)$ before $R_1(B) \implies$ **Edge $T_2 \longrightarrow T_1$**.
-   - $T_3$ performs $W_3(B)$ after $R_1(B) \implies$ Conflicting pair $R_1(B)$ before $W_3(B) \implies$ **Edge $T_1 \longrightarrow T_3$**.
-   - Also $W_2(B)$ before $W_3(B) \implies$ Edge $T_2 \longrightarrow T_3$.
+   - $T_1$ performs $R_1(B)$ after $W_2(B) \implies$ Conflicting pair $W_2(B)$ before $R_1(B) \implies$ **Edge $`T_2 \longrightarrow T_1`$**.
+   - $T_3$ performs $W_3(B)$ after $R_1(B) \implies$ Conflicting pair $R_1(B)$ before $W_3(B) \implies$ **Edge $`T_1 \longrightarrow T_3`$**.
+   - Also $W_2(B)$ before $W_3(B) \implies$ Edge $`T_2 \longrightarrow T_3`$.
 
 **Precedence Graph for (b):**
 
-$$
+```math
 V = \{ T_1, T_2, T_3 \}, \quad E = \{ T_2 \longrightarrow T_1, \; T_1 \longrightarrow T_3, \; T_2 \longrightarrow T_3 \}
-$$
-- **Cycle Detection:** Edges form a strict DAG ($T_2 \to T_1 \to T_3$). There are **NO cycles**.
+```
+- **Cycle Detection:** Edges form a strict DAG ($`T_2 \to T_1 \to T_3`$). There are **NO cycles**.
 - **Conclusion for Schedule (b):**
   - It is **Conflict Serializable**.
-  - Unique topological sort serial order: $\langle T_2, T_1, T_3 \rangle$.
+  - Unique topological sort serial order: $`\langle T_2, T_1, T_3 \rangle`$.
   - It is **Both Serializable and Conflict Serializable**.
 
 ---
@@ -200,12 +200,12 @@ $$
 1. Trace conflicting operations on item $Y$:
    - $T_2$ performs $W_2(Y)$.
    - Later, $T_1$ performs $W_1(Y)$.
-   - Conflicting pair: $W_2(Y)$ before $W_1(Y) \implies$ **Directed Edge: $T_2 \longrightarrow T_1$**.
+   - Conflicting pair: $W_2(Y)$ before $W_1(Y) \implies$ **Directed Edge: $`T_2 \longrightarrow T_1`$**.
 2. Are there any operations where $T_1$ precedes and conflicts with $T_2$?
-   - On $X$: Both execute reads ($R_1(X), R_2(X)$). Reads do **not** conflict.
+   - On $X$: Both execute reads ($`R_1(X), R_2(X)`$). Reads do **not** conflict.
    - No edges from $T_1$ to $T_2$.
-3. **Precedence Graph:** Contains exactly one edge $T_2 \longrightarrow T_1$, which is strictly **acyclic**.
-4. **Conclusion:** The schedule is **Conflict Serializable** (equivalent serial execution order: $\langle T_2, T_1 \rangle$).
+3. **Precedence Graph:** Contains exactly one edge $`T_2 \longrightarrow T_1`$, which is strictly **acyclic**.
+4. **Conclusion:** The schedule is **Conflict Serializable** (equivalent serial execution order: $`\langle T_2, T_1 \rangle`$).
 
 ---
 
@@ -218,7 +218,7 @@ $$
 **Answer:**
 
 #### a. Schedule Demonstrating Lost Update:
-Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ by \$10 and \$20:
+Assume Account balance $`X = \$100`$. Both $T_1$ and $T_2$ want to increment $X$ by <span>$</span>10 and <span>$</span>20:
 
 | Time | Transaction $T_1$ | Transaction $T_2$ | Balance $X$ in DB |
 |---|---|---|---|
@@ -229,7 +229,7 @@ Assume Account balance $X = \$100$. Both $T_1$ and $T_2$ want to increment $X$ b
 | $t_5$ | $W_1(X := 110)$ | | **110** |
 | $t_6$ | **Commit** | | **110** |
 
-*Anomaly:* $T_2$'s deposit of \$20 is completely lost! Final balance should be \$130, but is \$110.
+*Anomaly:* $T_2$'s deposit of <span>$</span>20 is completely lost! Final balance should be <span>$</span>130, but is <span>$</span>110.
 
 #### b. Why Possible in `READ COMMITTED`:
 - Under `READ COMMITTED`, a transaction acquires a shared read lock on $X$, reads it, and **immediately releases the lock**.

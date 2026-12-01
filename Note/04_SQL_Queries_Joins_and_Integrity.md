@@ -68,9 +68,9 @@ graph LR
 
 Consider the foreign key constraint:
 
-$$
+```math
 \text{advisor}(s\_ID, i\_ID) \quad \text{FOREIGN KEY } (i\_ID) \text{ REFERENCES } \text{instructor}(ID)
-$$
+```
 
 1. **Insert Violations (Referencing Child Table):**
    - *Example:* Attempting to execute:
@@ -88,7 +88,7 @@ $$
    - If defined with `FOREIGN KEY (i_ID) REFERENCES instructor(ID) ON DELETE CASCADE`:
      - When `DELETE FROM instructor WHERE ID = '10101'` is executed:
        1. Instructor '10101' is successfully deleted from `instructor`.
-       2. The DBMS **automatically cascades** the deletion to `advisor`, deleting all rows where $i\_ID = \text{'10101'}$. No orphaned rows remain.
+       2. The DBMS **automatically cascades** the deletion to `advisor`, deleting all rows where $`i\_ID = \text{'10101'}`$. No orphaned rows remain.
 
 ---
 
@@ -250,10 +250,10 @@ WHERE LOWER(dept_name) LIKE '%sci%';
 ```
 
 #### b. Evaluation under Empty Relations:
-- In SQL, `FROM p, r1, r2` performs a **Cartesian Product** ($p \times r_1 \times r_2$).
+- In SQL, `FROM p, r1, r2` performs a **Cartesian Product** ($`p \times r_1 \times r_2`$).
 - If **either** $r_1$ or $r_2$ is **empty**, the Cartesian product produces **zero rows** ($p \times \emptyset \times r_2 = \emptyset$).
 - Therefore, the query returns an **empty result set** if either $r_1$ or $r_2$ is empty, failing to select values present in the non-empty relation.
-- *Condition for correct selection:* Both $r_1$ and $r_2$ must be **non-empty** for the query to return values of $p.a_1$ that match $r_1.a_1$ or $r_2.a_1$.
+- *Condition for correct selection:* Both $r_1$ and $r_2$ must be **non-empty** for the query to return values of $p.a_1$ that match $`r_1.a_1`$ or $`r_2.a_1`$.
 
 #### c. Retaken Courses Query:
 ```sql
