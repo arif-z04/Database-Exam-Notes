@@ -146,6 +146,12 @@ A Database Management System (DBMS) discharges five fundamental system responsib
 ### [Final Exam 2020, Q1[B] & Midterm 2021, Q1[a]] — The Concurrency Seat Reservation Race Condition [Sobuz Sir]
 > **Question:** Assume that three students (or two students) are trying to register for a database course (CCE 223) in which there is only one open seat remaining. What component of a database system prevents all students from being given that last seat? Explain with an example. **[4 Marks]**
 
+> [!Note]
+>  This is a classic example of a **race condition** in concurrent programming, which is prevented by the **Concurrency-Control Subsystem**.
+
+> [!Tip]
+> Read from chapter 17
+
 **Answer:**
 
 ```mermaid
