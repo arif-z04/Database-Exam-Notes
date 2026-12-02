@@ -148,9 +148,8 @@ A Database Management System (DBMS) discharges five fundamental system responsib
 
 > [!Note]
 >  This is a classic example of a **race condition** in concurrent programming, which is prevented by the **Concurrency-Control Subsystem**.
-
-> [!Tip]
-> Read from chapter 17
+ 
+> [!WARNING] Read from chapter 17 
 
 **Answer:**
 
