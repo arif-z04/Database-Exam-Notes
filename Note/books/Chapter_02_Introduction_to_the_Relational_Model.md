@@ -258,7 +258,7 @@ Just like sets in high-school math!
 
 2. **Set Intersection ($r \cap s$):** Rows that appear in **both** $r$ and $s$.
    - *Example:* Courses offered in **both** Fall 2017 and Spring 2018.
-   - *(Note: $r \cap s$ is equivalent to $r - (r - s)$.)*
+   - (Note: $r \cap s$ is equivalent to $r - (r - s)$.)
 
 3. **Set Difference ($r - s$):** Rows that are in $r$ **but NOT** in $s$.
    - *Example:* Courses offered in Fall 2017 **but not** in Spring 2018.
