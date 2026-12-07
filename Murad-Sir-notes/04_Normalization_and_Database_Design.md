@@ -55,9 +55,11 @@ Rules used to derive (discover) all logically implied functional dependencies ($
 When splitting table $R$ into $R_1$ and $R_2$, a good decomposition guarantees:
 1. **Lossless-Join Property:** Joining $`R_1 \bowtie R_2`$ reproduces the exact original table $R$ with zero spurious tuples:
  
-   $$
+   ```math
+
    (R_1 \cap R_2) \to R_1 \in F^+ \quad \text{OR} \quad (R_1 \cap R_2) \to R_2 \in F^+
-   $$
+   
+   ```
 
    *(The common columns must be a superkey of at least one decomposed table!)*
 3. **Dependency Preservation:** Every original functional dependency can still be checked within individual decomposed tables without needing expensive joins.
